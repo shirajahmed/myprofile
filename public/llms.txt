@@ -1,19 +1,27 @@
-# Shiraj Ahmed — Frontend Developer & Full Stack Engineer
+# Shiraj Ahmed Laskar — Senior Frontend & Full-Stack Web Developer | Shopify & AI Workflow Specialist
 
-> Personal portfolio, web development projects, technical blog, and free browser-based developer utilities by Shiraj Ahmed (3+ years experience in React, Next.js, JavaScript, Tailwind CSS, and full-stack web engineering).
+> Personal portfolio, client services, SaaS & Shopify projects, technical blog, and 17+ free online developer tools by Shiraj Ahmed Laskar (4 years of experience). Available for freelance, consulting, and remote roles (India / Global).
 
-Shiraj Ahmed is a Web Developer based in Assam, India, specializing in building fast, scalable, and user-friendly web applications using React, Next.js, JavaScript, and modern UI frameworks. This website showcases his portfolio projects, technical writing, and 17+ free online developer tools.
+Shiraj Ahmed Laskar is a Senior Frontend & Full-Stack Web Developer specializing in React.js, Next.js (App Router / SSR), TypeScript, custom Shopify storefronts (Liquid, Online Store 2.0, Storefront APIs), and AI-augmented engineering—including Retrieval-Augmented Generation (RAG) assistants, Model Context Protocol (MCP) workflows, LLM API integrations, and scalable RESTful APIs & payment gateways (Razorpay, Paytm, PhonePe).
 
 - Full context for AI assistants: [llms-full.txt](https://shirajahmed.com/llms-full.txt)
 - Sitemap: [sitemap.xml](https://shirajahmed.com/sitemap.xml)
 
+## Hire & Services
+
+- **Custom Web & SaaS Development**: Next.js, React, TypeScript, multi-tenant SaaS, RBAC dashboards, automated billing & PDF rendering.
+- **Shopify & E-Commerce Engineering**: Custom Shopify Liquid themes, JSON templates, Online Store 2.0, app integrations, checkout customization, Core Web Vitals optimization.
+- **AI Agents, RAG & MCP Workflows**: Retrieval-Augmented Generation (RAG) assistants, Model Context Protocol (MCP) integrations, LLM APIs, Gemini CLI & AI coding agent workflows.
+- **API Integration & Payment Systems**: RESTful APIs, webhooks, real-time inventory/POS syncing, Razorpay, Paytm, and PhonePe gateways.
+- **Technical SEO & Performance**: SSR/SSG optimization, Core Web Vitals tuning, JSON-LD structured data, and AI search (`llms.txt`) readiness.
+
 ## Core Pages
 
-- [Home](https://shirajahmed.com/): Interactive portfolio homepage with quick developer widgets, live clock, tech facts, AI prompt of the day, dev quiz, and anonymous chat entry.
-- [About Shiraj Ahmed](https://shirajahmed.com/about): Professional bio, 3+ years of work experience, services (Frontend, Backend, API Development), and technical skills.
-- [Projects Portfolio](https://shirajahmed.com/projects): Filterable showcase of web development projects including Tijarah360, Monthly Calendar Event, and Text Translate.
-- [Ideas & Technical Blog](https://shirajahmed.com/blog): Articles on AI in web development, modern React/Next.js best practices, and developer productivity tools.
-- [Developer Tools Hub](https://shirajahmed.com/tools): Directory of free, privacy-friendly online tools for developers and everyday productivity.
+- [Home](https://shirajahmed.com/): Portfolio homepage with service highlights, quick quote/hire CTA, developer widgets, and anonymous chat.
+- [About & Resume](https://shirajahmed.com/about): Full 4-year career history (Amura Marketing Technologies, Tiso Studio / Tijarah360, Digi Carotene), services, and skills.
+- [Projects Portfolio](https://shirajahmed.com/projects): Showcase including Flurid (Multi-Tenant SaaS & RAG AI Platform), Tijarah360 (Retail & Restaurant SaaS), and Full-Stack E-Commerce Suite.
+- [Ideas & Technical Blog](https://shirajahmed.com/blog): Articles on AI in web development, modern React/Next.js essentials, and developer tools.
+- [Developer Tools Hub](https://shirajahmed.com/tools): 17+ free, privacy-friendly browser tools for developers.
 - [Anonymous Chat](https://shirajahmed.com/chat): Real-time anonymous chat room application.
 
 ## Technical Articles
@@ -42,11 +50,12 @@ Shiraj Ahmed is a Web Developer based in Assam, India, specializing in building 
 - [JavaScript Formatter](https://shirajahmed.com/tools/code-tools/js-formatter): Format and minify JavaScript code.
 - [Syntax Highlighter](https://shirajahmed.com/tools/code-tools/syntax-highlighter): Highlight source code syntax for sharing.
 
-## Contact & Socials
+## Contact & Lead Inquiries
 
 - Email: shirajahmedlaskar@gmail.com
-- GitHub: [github.com/shirajahmed](https://github.com/shirajahmed)
+- Phone / WhatsApp: +91 8254038057
 - LinkedIn: [linkedin.com/in/shirajahmed](https://www.linkedin.com/in/shirajahmed/)
+- GitHub: [github.com/shirajahmed](https://github.com/shirajahmed)
 
 ## Optional
 

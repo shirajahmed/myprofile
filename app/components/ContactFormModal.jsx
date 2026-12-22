@@ -65,9 +65,36 @@ export default function ContactFormModal({ show, onClose, onSubmit }) {
               <RxCross1 size={20} />
             </button>
 
-            <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-6 text-center">
-              Build Something <span className="text-[#a65fa8]">Crazy!</span>
+            <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2 text-center">
+              Start a <span className="text-[#a65fa8]">Project</span>
             </h2>
+            <p className="text-xs text-center text-gray-500 dark:text-gray-400 mb-4">
+              Next.js / SaaS • Shopify • AI, RAG &amp; MCP • API Integrations
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-1.5 mb-4">
+              {[
+                "Next.js / SaaS App",
+                "Shopify Store / Theme",
+                "AI / RAG / MCP",
+                "API & Payment Integration",
+              ].map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  onClick={() =>
+                    setFormData((prev) => ({ ...prev, subject: topic }))
+                  }
+                  className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
+                    formData.subject === topic
+                      ? "bg-[#a65fa8] text-white border-[#a65fa8]"
+                      : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-[#a65fa8]"
+                  }`}
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>

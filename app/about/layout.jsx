@@ -1,10 +1,11 @@
 import MainPageLayout from "../components/MainPageLayout";
 
 export const metadata = {
-  title: "About Shiraj Ahmed - Frontend Developer & Full Stack Engineer",
+  title: "About Shiraj Ahmed Laskar - Full-Stack, Shopify & AI Developer",
   description:
-    "Learn more about Shiraj Ahmed, a passionate Frontend Developer and Full Stack Engineer with expertise in React, Next.js, and modern web technologies. Explore his experience, skills, and professional journey.",
-  keywords: "Shiraj Ahmed, About Me, Frontend Developer, Full Stack Engineer, React Developer, Next.js Developer, Web Developer, Experience, Skills, Resume",
+    "Senior Frontend & Full-Stack Web Developer with 4 years of experience in React.js, Next.js, TypeScript, Shopify Liquid/App Integrations, RAG, MCP, LLM APIs, and scalable SaaS architecture.",
+  keywords:
+    "Shiraj Ahmed Laskar, About Me, Senior Frontend Developer, Full Stack Developer, Shopify Developer, RAG, MCP, AI Workflow Specialist, Next.js, TypeScript, Resume",
   openGraph: {
     title: "About Shiraj Ahmed - Frontend Developer & Full Stack Engineer",
     description:

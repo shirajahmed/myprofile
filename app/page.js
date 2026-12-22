@@ -85,20 +85,33 @@ export default function Home() {
             >
               <div className="bg-white dark:bg-gray-800/90 p-6 rounded-xl shadow-lg hover:shadow-xl border border-gray-200 dark:border-gray-700/80 transition-all duration-300 hover:-translate-y-0.5 mb-6 flex flex-col justify-between">
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                    Welcome to my <span className="text-[#a65fa8]">Homepage!</span>
+                  <span className="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#a65fa8]/15 text-[#a65fa8] mb-3">
+                    4+ Years Experience • Remote / Global
+                  </span>
+                  <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                    Full-Stack, <span className="text-[#a65fa8]">Shopify & AI</span> Developer
                   </h1>
-                  <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg mb-4">
-                    Current Date & Time: <br />
-                    <LiveClock />
+                  <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base mb-4 leading-relaxed">
+                    Building high-converting Next.js SaaS platforms, custom Shopify themes, RAG &amp; MCP AI agents, and scalable API integrations.
+                  </p>
+                  <p className="text-gray-500 dark:text-gray-400 text-xs mb-4">
+                    Local Time: <LiveClock />
                   </p>
                 </div>
-                <Link
-                  href="/chat"
-                  className="w-full mt-auto px-6 py-3 text-center font-semibold bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white rounded-lg shadow-md hover:from-purple-600 hover:to-[#a65fa8] focus:outline-none focus:ring-2 focus:ring-[#a65fa8] focus:ring-offset-2 transition-all duration-300"
-                >
-                  Start Anonymous Chat
-                </Link>
+                <div className="flex flex-col sm:flex-row gap-2.5 mt-auto">
+                  <button
+                    onClick={() => setShowContactForm(true)}
+                    className="flex-1 px-4 py-2.5 text-center font-semibold bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white rounded-lg shadow-md hover:from-purple-600 hover:to-[#a65fa8] focus:outline-none focus:ring-2 focus:ring-[#a65fa8] focus:ring-offset-2 transition-all duration-300 text-sm"
+                  >
+                    Hire Me / Get Quote
+                  </button>
+                  <Link
+                    href="/about"
+                    className="flex-1 px-4 py-2.5 text-center font-semibold bg-gray-100 dark:bg-gray-700/70 text-gray-800 dark:text-white rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 transition-all duration-300 text-sm"
+                  >
+                    Services &amp; Resume
+                  </Link>
+                </div>
               </div>
               <MicroChallenge />
               <DailyTechFact />

@@ -13,7 +13,7 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
   // Added setShowContactForm prop
   const socialLinks = [
     {
-      href: "https://wa.me/8254038057?text=Hello%20there!%20I%20would%20like%20to%20know%20more%20about%20your%20services.",
+      href: "https://wa.me/8254038057?text=Hi%20Shiraj!%20I%27d%20like%20to%20discuss%20a%20web%20development%2C%20Shopify%2C%20or%20AI%20project.",
       icon: AiOutlineWhatsApp,
       color: "text-green-500 hover:text-green-400",
       label: "WhatsApp",
@@ -71,13 +71,13 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
         </div>
 
         <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-          <span className="text-[#a65fa8]">Shiraj</span> Ahmed
+          <span className="text-[#a65fa8]">Shiraj</span> Ahmed Laskar
         </h3>
 
-        <div className="inline-flex items-center px-4 py-2 bg-gray-200 dark:bg-[#a65fa8]/20 border border-gray-300 dark:border-[#a65fa8]/30 rounded-full">
+        <div className="inline-flex items-center px-3 py-1.5 bg-gray-200 dark:bg-[#a65fa8]/20 border border-gray-300 dark:border-[#a65fa8]/30 rounded-full">
           <div className="w-2 h-2 bg-gray-500 dark:bg-[#a65fa8] rounded-full mr-2"></div>
-          <span className="text-gray-700 dark:text-[#a65fa8] text-sm font-medium">
-            Web Developer
+          <span className="text-gray-700 dark:text-[#a65fa8] text-xs sm:text-sm font-medium">
+            Full-Stack, Shopify &amp; AI Dev
           </span>
         </div>
       </div>
@@ -88,7 +88,7 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
           onClick={() => setShowContactForm(true)}
           className="w-full py-3 px-4 bg-gradient-to-r from-[#a65fa8] to-purple-600 rounded-lg text-white font-semibold shadow-md hover:from-purple-600 hover:to-[#a65fa8] transition-all duration-300 transform hover:scale-105"
         >
-          Build Something Crazy!
+          Hire Me / Get a Quote
         </button>
       </div>
 

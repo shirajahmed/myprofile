@@ -1,0 +1,53 @@
+# Shiraj Ahmed — Frontend Developer & Full Stack Engineer
+
+> Personal portfolio, web development projects, technical blog, and free browser-based developer utilities by Shiraj Ahmed (3+ years experience in React, Next.js, JavaScript, Tailwind CSS, and full-stack web engineering).
+
+Shiraj Ahmed is a Web Developer based in Assam, India, specializing in building fast, scalable, and user-friendly web applications using React, Next.js, JavaScript, and modern UI frameworks. This website showcases his portfolio projects, technical writing, and 17+ free online developer tools.
+
+- Full context for AI assistants: [llms-full.txt](https://shirajahmed.com/llms-full.txt)
+- Sitemap: [sitemap.xml](https://shirajahmed.com/sitemap.xml)
+
+## Core Pages
+
+- [Home](https://shirajahmed.com/): Interactive portfolio homepage with quick developer widgets, live clock, tech facts, AI prompt of the day, dev quiz, and anonymous chat entry.
+- [About Shiraj Ahmed](https://shirajahmed.com/about): Professional bio, 3+ years of work experience, services (Frontend, Backend, API Development), and technical skills.
+- [Projects Portfolio](https://shirajahmed.com/projects): Filterable showcase of web development projects including Tijarah360, Monthly Calendar Event, and Text Translate.
+- [Ideas & Technical Blog](https://shirajahmed.com/blog): Articles on AI in web development, modern React/Next.js best practices, and developer productivity tools.
+- [Developer Tools Hub](https://shirajahmed.com/tools): Directory of free, privacy-friendly online tools for developers and everyday productivity.
+- [Anonymous Chat](https://shirajahmed.com/chat): Real-time anonymous chat room application.
+
+## Technical Articles
+
+- [AI and the Future of Web Development](https://shirajahmed.com/blog/ai-future-of-web-development): How AI assists code generation, UI/UX personalization, and the evolving role of developers.
+- [Modern Web Development Essentials](https://shirajahmed.com/blog/modern-web-dev-essentials): Deep dive into React, Next.js (SSR/SSG), Tailwind CSS, Git/GitHub, performance, and SEO.
+- [My Favorite Developer Tools for Boosting Productivity](https://shirajahmed.com/blog/my-favorite-dev-tools): Overview of practical utilities including calculators, QR generators, password generators, and code formatters.
+
+## Free Online Developer Tools
+
+- [Calculator Suite](https://shirajahmed.com/tools/calculator): Advanced online calculator with multiple calculation modes.
+- [Password Generator](https://shirajahmed.com/tools/password-generator): Generate strong, customizable random passwords client-side.
+- [QR Code Generator](https://shirajahmed.com/tools/qr-generator): Create downloadable QR codes for URLs and text.
+- [Color Generator](https://shirajahmed.com/tools/color-generator): Generate and explore color palettes with hex/RGB values.
+- [Username Availability Checker](https://shirajahmed.com/tools/can-i-use-this-username): Check username availability across platforms.
+- [Get Your Info](https://shirajahmed.com/tools/get-your-info): Inspect browser, device, and network/IP client information.
+- [Download Tools](https://shirajahmed.com/tools/download-tools): Media and utility download helpers.
+- [Text Diff Checker](https://shirajahmed.com/tools/text-diff): Compare two text blocks side by side.
+- [Word Counter](https://shirajahmed.com/tools/word-counter): Count words, characters, sentences, and reading time.
+- [Lorem Ipsum Generator](https://shirajahmed.com/tools/lorem-generator): Generate customizable placeholder text.
+- [Markdown Converter](https://shirajahmed.com/tools/markdown-converter): Convert Markdown to clean HTML.
+- [Case Converter](https://shirajahmed.com/tools/case-converter): Convert text between uppercase, lowercase, title case, and more.
+- [Code Tools Hub](https://shirajahmed.com/tools/code-tools): Collection of code formatting and minification utilities.
+- [CSS Minifier](https://shirajahmed.com/tools/code-tools/css-minifier): Minify and beautify CSS stylesheets.
+- [HTML Formatter](https://shirajahmed.com/tools/code-tools/html-formatter): Format and minify HTML markup.
+- [JavaScript Formatter](https://shirajahmed.com/tools/code-tools/js-formatter): Format and minify JavaScript code.
+- [Syntax Highlighter](https://shirajahmed.com/tools/code-tools/syntax-highlighter): Highlight source code syntax for sharing.
+
+## Contact & Socials
+
+- Email: shirajahmedlaskar@gmail.com
+- GitHub: [github.com/shirajahmed](https://github.com/shirajahmed)
+- LinkedIn: [linkedin.com/in/shirajahmed](https://www.linkedin.com/in/shirajahmed/)
+
+## Optional
+
+- [Privacy Policy](https://shirajahmed.com/privacy-policy): Data handling, cookies, and privacy practices under Indian IT Act, 2000.

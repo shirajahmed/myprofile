@@ -1,0 +1,67 @@
+# Shiraj Ahmed — Full Portfolio & Developer Tools Context
+
+> Complete structured reference for AI assistants, search engines, and autonomous agents about Shiraj Ahmed's portfolio website (https://shirajahmed.com).
+
+## Identity & Background
+
+- **Name**: Shiraj Ahmed
+- **Role**: Frontend Developer & Full Stack Engineer (Web Developer)
+- **Experience**: 3+ years of professional experience in frontend and backend web development
+- **Location**: Assam, India
+- **Education**: BCA Graduate (2018–2021)
+- **Work History**:
+  - Web Developer (May 2025 – Present)
+  - Jr. Software Developer (2023 – 2025)
+  - Full Stack Developer (2022 – 2023)
+- **Contact**:
+  - Website: https://shirajahmed.com
+  - Email: shirajahmedlaskar@gmail.com
+  - Phone: +91 8254038057
+  - GitHub: https://github.com/shirajahmed
+  - LinkedIn: https://www.linkedin.com/in/shirajahmed/
+
+## Services Offered
+
+1. **Frontend Development**: Building modern, responsive, and user-friendly web interfaces focused on performance and scalability.
+2. **Backend Development**: Managing server-side logic, databases, and integrations to ensure reliable and secure applications.
+3. **API Development**: Creating well-structured and efficient APIs for seamless communication between systems.
+4. **Problem Solving**: Solving real-world engineering challenges to enhance logic and development efficiency.
+5. **Support & Maintenance**: Ongoing technical support, issue resolution, and code/server maintenance.
+6. **SEO & Performance Optimization**: Technical SEO, Core Web Vitals optimization, and web visibility setup.
+
+## Technical Stack
+
+- **Languages & Frameworks**: Next.js, React, JavaScript, HTML/CSS, Tailwind CSS, Material UI, MERN Stack, WordPress, PHP
+- **Databases**: SQL, PostgreSQL, MongoDB
+- **Tools & Design**: Figma, Git, Graphic Design
+
+## Featured Projects
+
+1. **Tijarah360** (`https://tijarah360.com/`)
+   - Category: Frontend
+   - Description: Retail Software
+   - Technologies: Next.js, React, Chart.js, Material UI
+2. **Monthly Calendar Event** (`https://monthly-calendar-ten.vercel.app/`)
+   - Category: Frontend
+   - Description: Task and calendar event management web application
+   - Technologies: React, Vite, Tailwind CSS, Framer Motion
+   - Source: https://github.com/shirajahmed/monthly-calendar/
+3. **Text Translate** (`https://monthly-calendar-ten.vercel.app/`)
+   - Category: Extensions
+   - Technologies: React, Vite, Tailwind CSS, Framer Motion
+
+## Free Online Developer Tools (https://shirajahmed.com/tools)
+
+All tools run fast in the browser with no permanent storage of user-processed tool data:
+- **Utility Tools**: Calculator (`/tools/calculator`), Password Generator (`/tools/password-generator`), QR Code Generator (`/tools/qr-generator`), Color Palette Generator (`/tools/color-generator`), Username Availability Checker (`/tools/can-i-use-this-username`), System/IP Info (`/tools/get-your-info`), Download Tools (`/tools/download-tools`)
+- **Text & Content Tools**: Text Diff Checker (`/tools/text-diff`), Word Counter (`/tools/word-counter`), Lorem Ipsum Generator (`/tools/lorem-generator`), Markdown Converter (`/tools/markdown-converter`), Case Converter (`/tools/case-converter`)
+- **Code Tools**: Code Tools Hub (`/tools/code-tools`), CSS Minifier (`/tools/code-tools/css-minifier`), HTML Formatter (`/tools/code-tools/html-formatter`), JS Formatter (`/tools/code-tools/js-formatter`), Syntax Highlighter (`/tools/code-tools/syntax-highlighter`)
+
+## Blog Articles (https://shirajahmed.com/blog)
+
+1. **AI and the Future of Web Development: A Symbiotic Relationship** (`/blog/ai-future-of-web-development`, published 2024-01-25)
+   - Covers AI-powered code generation, bug/security analysis, personalized UI/UX, NLP chatbots, and ethical/privacy responsibilities.
+2. **Modern Web Development Essentials: Key Technologies and Best Practices** (`/blog/modern-web-dev-essentials`, published 2024-02-10)
+   - Covers React, Next.js SSR/SSG, Tailwind CSS, Git/GitHub CI/CD, performance optimization, and semantic SEO.
+3. **My Favorite Developer Tools for Boosting Productivity** (`/blog/my-favorite-dev-tools`, published 2024-03-01)
+   - Covers calculator suites, QR code generators, password generators, color palette tools, and code formatters/minifiers.

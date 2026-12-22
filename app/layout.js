@@ -110,6 +110,12 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/globe.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLMs.txt"
+          href="https://shirajahmed.com/llms.txt"
+        />
 
         {/* Theme color */}
         <meta name="theme-color" content="#a65fa8" />
@@ -136,9 +142,15 @@ export default function RootLayout({ children }) {
               image: "https://shirajahmed.com/shirajahmed.png",
               sameAs: [
                 "https://github.com/shirajahmed",
-                "https://linkedin.com/in/shirajahmed",
+                "https://www.linkedin.com/in/shirajahmed/",
                 "https://twitter.com/shirajahmed",
               ],
+              email: "mailto:shirajahmedlaskar@gmail.com",
+              address: {
+                "@type": "PostalAddress",
+                addressRegion: "Assam",
+                addressCountry: "IN",
+              },
               knowsAbout: [
                 "React",
                 "Next.js",

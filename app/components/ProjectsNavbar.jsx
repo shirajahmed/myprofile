@@ -1,23 +1,47 @@
-export const NavItem = ({ value, handlerFilterCategory, active }) => {
-  var className = "capitalize cursor-pointer hover:text-[#a65fa8] transition-colors font-medium";
-  if (active === value) className += " text-[#a65fa8] font-semibold";
+"use client";
+
+export const NavItem = ({ value, label, handlerFilterCategory, active }) => {
+  const isActive = active === value;
 
   return (
-    <li className={className} onClick={() => handlerFilterCategory(value)}>
-      {value}
+    <li>
+      <button
+        type="button"
+        onClick={() => handlerFilterCategory(value)}
+        className={`px-3.5 py-1.5 rounded-full text-sm font-medium capitalize transition-all duration-200 border ${
+          isActive
+            ? "bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white border-transparent shadow-md"
+            : "bg-gray-100 dark:bg-gray-800/70 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-[#a65fa8]/50 hover:text-[#a65fa8]"
+        }`}
+      >
+        {label || value}
+      </button>
     </li>
   );
 };
 
-const ProjectsNavbar = (props) => {
+const ProjectsNavbar = ({ handlerFilterCategory, active }) => {
+  const categories = [
+    { value: "all", label: "All Tech" },
+    { value: "frontend", label: "Frontend" },
+    { value: "backend", label: "Full-Stack / API" },
+    { value: "shopify", label: "Shopify" },
+    { value: "ai", label: "AI & RAG" },
+    { value: "extensions", label: "Extensions" },
+  ];
+
   return (
-    <div className="flex px-3 py-2 space-x-4 overflow-x-auto list-none">
-      <NavItem value="all" {...props} />
-      <NavItem value="frontend" {...props} />
-      <NavItem value="backend" {...props} />
-      <NavItem value="ai" {...props} />
-      <NavItem value="extensions" {...props} />
-    </div>
+    <ul className="flex flex-wrap items-center gap-2 list-none">
+      {categories.map((cat) => (
+        <NavItem
+          key={cat.value}
+          value={cat.value}
+          label={cat.label}
+          handlerFilterCategory={handlerFilterCategory}
+          active={active}
+        />
+      ))}
+    </ul>
   );
 };
 

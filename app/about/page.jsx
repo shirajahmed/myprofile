@@ -25,10 +25,11 @@ export default function AboutPage() {
 
   return (
     <ContentCard>
-      {" "}
-      {/* Wrap content in ContentCard */}
       {/* Introduction */}
       <div className="mb-8">
+        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+          About <span className="text-[#a65fa8]">Me</span>
+        </h1>
         <div className="bg-gray-100 dark:bg-[#18191d] border border-gray-200 dark:border-[#a65fa8]/20 rounded-xl p-6">
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-lg">
             Highly motivated{" "}

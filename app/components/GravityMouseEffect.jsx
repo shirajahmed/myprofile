@@ -27,7 +27,17 @@ const GravityMouseEffect = () => {
   };
 
   useEffect(() => {
+    // Skip heavy canvas animation on touch devices or when user prefers reduced motion
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const isTouchOnly = window.matchMedia("(pointer: coarse)").matches;
+    if (prefersReducedMotion || isTouchOnly) {
+      return;
+    }
+
     const canvas = canvasRef.current;
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const mouseVisualizer = mouseVisualizerRef.current;
     const gravityFlash = gravityFlashRef.current;
@@ -558,20 +568,45 @@ const GravityMouseEffect = () => {
       animationId = requestAnimationFrame(animate);
     };
 
-    // Initialize with particles
-    createParticles(40);
-
     // Event listeners
     const handleMouseMoveWrapper = (e) => handleMouseMove(e);
-    document.addEventListener("mousemove", handleMouseMoveWrapper);
-    document.addEventListener("mouseenter", handleMouseEnter);
-    document.addEventListener("mouseleave", handleMouseLeave);
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+      } else if (!animationId) {
+        animate();
+      }
+    };
 
-    // Start animation
-    animate();
+    // Defer particle initialization & animation loop until after initial paint
+    let startTimer = null;
+    const startEffect = () => {
+      createParticles(40);
+      document.addEventListener("mousemove", handleMouseMoveWrapper, { passive: true });
+      document.addEventListener("mouseenter", handleMouseEnter);
+      document.addEventListener("mouseleave", handleMouseLeave);
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+      animate();
+    };
+
+    if ("requestIdleCallback" in window) {
+      startTimer = window.requestIdleCallback(startEffect, { timeout: 300 });
+    } else {
+      startTimer = window.setTimeout(startEffect, 150);
+    }
 
     // Cleanup
     return () => {
+      if (startTimer !== null) {
+        if ("cancelIdleCallback" in window) {
+          window.cancelIdleCallback(startTimer);
+        } else {
+          window.clearTimeout(startTimer);
+        }
+      }
       if (animationId) {
         cancelAnimationFrame(animationId);
       }
@@ -581,6 +616,7 @@ const GravityMouseEffect = () => {
       document.removeEventListener("mousemove", handleMouseMoveWrapper);
       document.removeEventListener("mouseenter", handleMouseEnter);
       document.removeEventListener("mouseleave", handleMouseLeave);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("resize", resizeCanvas);
     };
   }, []);

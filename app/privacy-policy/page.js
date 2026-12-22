@@ -9,7 +9,7 @@ export const metadata = {
     url: "https://shirajahmed.com/privacy-policy",
     images: [
       {
-        url: "https://shirajahmed.com/og-image-privacy-policy.jpg", // Create a specific OG image for privacy policy
+        url: "https://shirajahmed.com/shirajahmed.png",
         width: 1200,
         height: 630,
         alt: "Privacy Policy",
@@ -24,7 +24,7 @@ export const metadata = {
     title: "Privacy Policy - Shiraj Ahmed's Portfolio & Tools",
     description:
       "Your data privacy is important. Read the Privacy Policy for Shiraj Ahmed's website and online tools.",
-    image: "https://shirajahmed.com/og-image-privacy-policy.jpg", // Create a specific OG image for privacy policy
+    images: ["https://shirajahmed.com/shirajahmed.png"],
     creator: "@shirajahmed",
   },
   alternates: {

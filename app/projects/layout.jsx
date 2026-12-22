@@ -12,7 +12,7 @@ export const metadata = {
     url: "https://shirajahmed.com/projects",
     images: [
       {
-        url: "https://shirajahmed.com/og-image-projects.jpg", // Create a specific OG image for projects
+        url: "https://shirajahmed.com/shirajahmed.png",
         width: 1200,
         height: 630,
         alt: "Shiraj Ahmed's Projects Portfolio",
@@ -27,7 +27,7 @@ export const metadata = {
     title: "Shiraj Ahmed's Projects - Web Development Portfolio",
     description:
       "Explore innovative web development projects by Shiraj Ahmed. View my work in React, Next.js, and other cutting-edge tech.",
-    image: "https://shirajahmed.com/og-image-projects.jpg", // Create a specific OG image for projects
+    images: ["https://shirajahmed.com/shirajahmed.png"],
     creator: "@shirajahmed",
   },
   alternates: {

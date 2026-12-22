@@ -1,5 +1,7 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { routeFade } from "./utils/animation";
 import Link from "next/link";
@@ -7,8 +9,7 @@ import Link from "next/link";
 import Sidebar from "./components/Sidebar";
 import MainContent from "./components/MainContent";
 import TopNavbar from "./components/TopNavbar";
-import Tools from "./components/Tools";
-import ContactFormModal from "./components/ContactFormModal";
+import LiveClock from "./components/LiveClock";
 import DailyTechFact from "./components/DailyTechFact";
 import AIPromptOfTheDay from "./components/AIPromptOfTheDay";
 import DevQuizSection from "./components/DevQuizSection";
@@ -17,31 +18,14 @@ import ComplimentGenerator from "./components/ComplimentGenerator";
 import MicroChallenge from "./components/MicroChallenge";
 import WeatherCard from "./components/WeatherCard";
 
+const Tools = dynamic(() => import("./components/Tools"), { ssr: false });
+const ContactFormModal = dynamic(() => import("./components/ContactFormModal"), {
+  ssr: false,
+});
+
 export default function Home() {
   const [showTools, setShowTools] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
-  const [currentDateTime, setCurrentDateTime] = useState("");
-
-  useEffect(() => {
-    const updateDateTime = () => {
-      const now = new Date();
-      const options = {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      };
-      setCurrentDateTime(now.toLocaleDateString(undefined, options));
-    };
-
-    updateDateTime(); // Set initial time
-    const intervalId = setInterval(updateDateTime, 1000); // Update every second
-
-    return () => clearInterval(intervalId); // Cleanup interval on component unmount
-  }, []);
 
   const handleContactFormSubmit = async (formData) => {
     try {
@@ -82,9 +66,13 @@ export default function Home() {
           <MainContent>
             {/* Cover Image Banner */}
             <div className="w-full overflow-hidden">
-              <img
+              <Image
                 src="/images/coverpic.png"
                 alt="Building Fast. Building Smart. Building For Impact."
+                width={1200}
+                height={630}
+                priority
+                sizes="(max-width: 1024px) 100vw, 75vw"
                 className="w-full h-auto object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
@@ -95,22 +83,21 @@ export default function Home() {
               animate="visible"
               exit="exit"
             >
-              <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 flex flex-col justify-between">
+              <div className="bg-white dark:bg-gray-800/90 p-6 rounded-xl shadow-lg hover:shadow-xl border border-gray-200 dark:border-gray-700/80 transition-all duration-300 hover:-translate-y-0.5 mb-6 flex flex-col justify-between">
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">
-                    Welcome to my Homepage!
-                  </h2>
-                  <p className="text-gray-600 dark:text-gray-300 text-lg mb-4">
+                  <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                    Welcome to my <span className="text-[#a65fa8]">Homepage!</span>
+                  </h1>
+                  <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg mb-4">
                     Current Date & Time: <br />
-                    <span className="font-semibold text-blue-600 dark:text-blue-400">
-                      {currentDateTime}
-                    </span>
+                    <LiveClock />
                   </p>
                 </div>
-                <Link href="/chat">
-                  <button className="w-full mt-auto px-6 py-3 bg-blue-600 text-white rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-blue-700 dark:hover:bg-blue-800">
-                    Start Anonymous Chat
-                  </button>
+                <Link
+                  href="/chat"
+                  className="w-full mt-auto px-6 py-3 text-center font-semibold bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white rounded-lg shadow-md hover:from-purple-600 hover:to-[#a65fa8] focus:outline-none focus:ring-2 focus:ring-[#a65fa8] focus:ring-offset-2 transition-all duration-300"
+                >
+                  Start Anonymous Chat
                 </Link>
               </div>
               <MicroChallenge />

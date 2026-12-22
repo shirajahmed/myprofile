@@ -1,11 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MdClose } from "react-icons/md";
 import Link from "next/link";
 import { fadeInUp, stagger } from "../utils/animation";
 
 const Tools = ({ setShowTools }) => {
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setShowTools(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [setShowTools]);
   const allTools = [
     // Utility Tools
     { name: "Calculator", icon: "🧮", url: "/tools/calculator", category: "Utility", description: "Advanced calculator with multiple functions" },
@@ -40,27 +47,36 @@ const Tools = ({ setShowTools }) => {
   return (
     <div>
       {/* Background Overlay */}
-      <div className="fixed top-0 left-0 w-full h-full bg-black bg-opacity-80 backdrop-blur-sm z-40"></div>
+      <div
+        onClick={() => setShowTools(false)}
+        className="fixed top-0 left-0 w-full h-full bg-black/80 backdrop-blur-sm z-40"
+      ></div>
 
       {/* Modal Content */}
-      <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 w-[95vw] max-w-6xl h-[90vh] bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-2xl shadow-2xl border border-gray-700">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Developer Tools"
+        className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 w-[95vw] max-w-6xl h-[90vh] bg-gradient-to-br from-gray-900 via-[#18191d] to-gray-900 rounded-2xl shadow-2xl border border-[#a65fa8]/30"
+      >
         
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-700">
+        <div className="flex items-center justify-between p-6 border-b border-gray-800">
           <div>
             <h2 className="text-3xl font-bold text-white mb-2">🛠️ All Tools</h2>
             <p className="text-gray-400">Discover powerful utilities and developer tools</p>
           </div>
           <button
             onClick={() => setShowTools(false)}
-            className="p-3 bg-red-500 hover:bg-red-600 rounded-full transition-colors"
+            aria-label="Close tools modal"
+            className="p-3 bg-gray-800 hover:bg-red-500/80 rounded-full transition-colors border border-gray-700"
           >
             <MdClose size={20} className="text-white" />
           </button>
         </div>
 
         {/* Category Filter */}
-        <div className="px-6 py-4 border-b border-gray-700">
+        <div className="px-6 py-4 border-b border-gray-800">
           <div className="flex gap-2 flex-wrap">
             {categories.map((category) => (
               <button
@@ -68,8 +84,8 @@ const Tools = ({ setShowTools }) => {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   selectedCategory === category
-                    ? 'bg-blue-500 text-white shadow-lg'
-                    : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                    ? 'bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white shadow-lg'
+                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
                 }`}
               >
                 {category}
@@ -88,21 +104,21 @@ const Tools = ({ setShowTools }) => {
           >
             {filteredTools.map((tool, index) => (
               <motion.div key={index} variants={fadeInUp}>
-                <Link href={tool.url}>
-                  <div className="group bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-xl border border-gray-700 hover:border-blue-500 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/20 cursor-pointer h-full">
+                <Link href={tool.url} onClick={() => setShowTools(false)}>
+                  <div className="group bg-gradient-to-br from-gray-800/80 to-gray-900 p-6 rounded-xl border border-gray-700 hover:border-[#a65fa8] transition-all duration-300 hover:shadow-xl hover:shadow-[#a65fa8]/20 cursor-pointer h-full">
                     
                     {/* Icon & Category */}
                     <div className="flex items-center justify-between mb-4">
                       <div className="text-4xl group-hover:scale-110 transition-transform">
                         {tool.icon}
                       </div>
-                      <span className="text-xs px-2 py-1 bg-blue-500/20 text-blue-400 rounded-full">
+                      <span className="text-xs px-2 py-1 bg-[#a65fa8]/20 text-[#c77dc9] rounded-full">
                         {tool.category}
                       </span>
                     </div>
 
                     {/* Tool Info */}
-                    <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-blue-400 transition-colors">
+                    <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-[#c77dc9] transition-colors">
                       {tool.name}
                     </h3>
                     <p className="text-gray-400 text-sm leading-relaxed">
@@ -110,7 +126,7 @@ const Tools = ({ setShowTools }) => {
                     </p>
 
                     {/* Hover Effect */}
-                    <div className="mt-4 flex items-center text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="mt-4 flex items-center text-[#c77dc9] opacity-0 group-hover:opacity-100 transition-opacity">
                       <span className="text-sm font-medium">Open Tool</span>
                       <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

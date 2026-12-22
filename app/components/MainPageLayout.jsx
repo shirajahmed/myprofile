@@ -1,7 +1,9 @@
 "use client";
 import TopNavbar from "./TopNavbar";
-import Tools from "./Tools";
+import dynamic from "next/dynamic";
 import { useState } from "react";
+
+const Tools = dynamic(() => import("./Tools"), { ssr: false });
 
 export default function MainPageLayout({ children }) {
   const [showTools, setShowTools] = useState(false);

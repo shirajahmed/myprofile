@@ -27,7 +27,7 @@ export const metadata = {
     title: "About Shiraj Ahmed - Frontend Developer & Full Stack Engineer",
     description:
       "Frontend Developer specializing in React, Next.js & modern web technologies. Learn about my journey, skills, and projects.",
-    image: "https://shirajahmed.com/shirajahmed.png", // Reusing the main OG image
+    images: ["https://shirajahmed.com/shirajahmed.png"],
     creator: "@shirajahmed",
   },
   alternates: {

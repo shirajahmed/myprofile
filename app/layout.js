@@ -5,7 +5,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import FloatingChatbotButton from "./components/FloatingChatbotButton";
 import GravityMouseEffect from "./components/GravityMouseEffect";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata = {
   title: {
@@ -112,7 +112,7 @@ export default function RootLayout({ children }) {
         <link rel="manifest" href="/manifest.json" />
 
         {/* Theme color */}
-        <meta name="theme-color" content="#3b82f6" />
+        <meta name="theme-color" content="#a65fa8" />
         <meta name="color-scheme" content="light dark" />
 
         {/* Additional SEO meta tags */}

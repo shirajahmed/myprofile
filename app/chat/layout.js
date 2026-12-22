@@ -11,7 +11,7 @@ export const metadata = {
     description:
       "Connect with others anonymously in instant chat rooms. Private and secure messaging for everyone.",
     url: "https://shirajahmed.com/chat",
-    images: [{ url: "https://shirajahmed.com/og-image-chat.jpg", width: 1200, height: 630, alt: "Anonymous Chat" }],
+    images: [{ url: "https://shirajahmed.com/shirajahmed.png", width: 1200, height: 630, alt: "Anonymous Chat" }],
     locale: "en_US",
     type: "website",
   },
@@ -20,7 +20,7 @@ export const metadata = {
     site: "@shirajahmed",
     title: "Anonymous Chat - Connect Instantly",
     description: "Join anonymous chat rooms and connect with people instantly. Your privacy is our priority.",
-    image: "https://shirajahmed.com/og-image-chat.jpg",
+    images: ["https://shirajahmed.com/shirajahmed.png"],
     creator: "@shirajahmed",
   },
   alternates: { canonical: "https://shirajahmed.com/chat" },

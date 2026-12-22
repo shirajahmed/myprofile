@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { blogPosts } from "../utils/blogData";
 import ContentCard from "../components/ContentCard";
 
@@ -22,8 +23,8 @@ export default function BlogPage() {
               className="bg-white dark:bg-gray-800 rounded-lg shadow-sm dark:shadow-none border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow"
             >
               <header className="mb-4">
-                <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                  <a href={`/blog/${post.slug}`}>{post.title}</a>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-2 hover:text-[#a65fa8] dark:hover:text-[#c77dc9] transition-colors">
+                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h2>
                 <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
                   <time dateTime={post.date}>
@@ -36,7 +37,7 @@ export default function BlogPage() {
                   {post.category && (
                     <>
                       <span className="mx-2">•</span>
-                      <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                      <span className="bg-[#a65fa8]/15 text-[#a65fa8] dark:text-[#c77dc9] text-xs font-medium px-2.5 py-0.5 rounded-full">
                         {post.category}
                       </span>
                     </>
@@ -48,23 +49,23 @@ export default function BlogPage() {
                 {post.description}
               </p>
 
-              <footer className="flex items-center justify-between">
+              <footer className="flex items-center justify-between gap-4 flex-wrap">
                 <div className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full"
+                      className="px-3 py-1 bg-[#a65fa8]/10 text-[#a65fa8] dark:text-[#c77dc9] text-sm rounded-full border border-[#a65fa8]/20"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <a
+                <Link
                   href={`/blog/${post.slug}`}
-                  className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium transition-colors"
+                  className="text-[#a65fa8] dark:text-[#c77dc9] hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-colors"
                 >
                   Read more →
-                </a>
+                </Link>
               </footer>
             </article>
           ))}

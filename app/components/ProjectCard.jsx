@@ -41,11 +41,11 @@ const ProjectCard = ({
       <Image
         src={image_path ? image_path : "/images/noimage.png"}
         alt={name || "No image"}
-        className="cursor-pointer"
+        className="w-full h-auto object-cover cursor-pointer"
         onClick={() => setShowDetail(true)}
-        layout="responsive"
-        height="150"
-        width="300"
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        height={225}
+        width={400}
       />{" "}
       <p className="my-2 text-center">{name}</p>
       {showDetail && (
@@ -63,10 +63,10 @@ const ProjectCard = ({
                 <Image
                   src={image_path ? image_path : "/images/noimage.png"}
                   alt={name || "No image"}
-                  className="overflow-hidden"
-                  layout="responsive"
-                  height="150"
-                  width="300"
+                  className="w-full h-auto object-cover overflow-hidden"
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  height={225}
+                  width={400}
                 />{" "}
               </motion.div>
               <motion.div

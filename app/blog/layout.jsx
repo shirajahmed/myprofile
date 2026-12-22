@@ -11,7 +11,7 @@ export const metadata = {
     url: "https://shirajahmed.com/blog",
     images: [
       {
-        url: "https://shirajahmed.com/og-image-blog.jpg", // Create a specific OG image for blog
+        url: "https://shirajahmed.com/shirajahmed.png",
         width: 1200,
         height: 630,
         alt: "Shiraj Ahmed's Blog",
@@ -26,7 +26,7 @@ export const metadata = {
     title: "Ideas - Web Development Insights by Shiraj Ahmed",
     description:
       "Latest articles and insights on React, Next.js, JavaScript, and web development. Stay updated with Shiraj Ahmed's blog.",
-    image: "https://shirajahmed.com/og-image-blog.jpg", // Create a specific OG image for blog
+    images: ["https://shirajahmed.com/shirajahmed.png"],
     creator: "@shirajahmed",
   },
   alternates: {

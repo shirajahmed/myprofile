@@ -27,7 +27,10 @@ export default function ProjectsPage() {
   };
 
   return (
-    <ContentCard> {/* Wrap content in ContentCard */}
+    <ContentCard>
+      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+        My <span className="text-[#a65fa8]">Projects</span>
+      </h1>
       {/* Project Filter */}
       <div className="mb-6">
         <ProjectsNavbar

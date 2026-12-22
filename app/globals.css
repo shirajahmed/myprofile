@@ -46,32 +46,32 @@
   }
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
-}
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+  }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  position: relative;
-  min-height: 100vh;
-  overflow-y: auto !important; /* Force scrolling */
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+      "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    min-height: 100vh;
+    overflow-y: auto !important; /* Force scrolling */
+  }
 }
 
 /* WebKit browsers (Chrome, Safari) */
@@ -156,21 +156,6 @@ main,
   background: transparent; /* Keep transparent to see background effect */
 }
 
-/* Ensure text is readable */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-span,
-a,
-li {
-  color: #ffffff; /* White text for dark background */
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-
 /* For cards/containers with content */
 .card,
 .content-box {
@@ -184,11 +169,6 @@ li {
 
 /* Links */
 a {
-  color: #3498db;
   text-decoration: none;
-  transition: color 0.3s;
-}
-
-a:hover {
-  color: #2980b9;
+  transition: color 0.2s ease;
 }

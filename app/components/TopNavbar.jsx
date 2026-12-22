@@ -53,7 +53,9 @@ export default function TopNavbar({ setShowTools }) {
         <div className="md:hidden flex items-center">
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="text-gray-800 dark:text-white focus:outline-none"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            className="text-gray-800 dark:text-white focus:outline-none p-1"
           >
             {isMobileMenuOpen ? (
               <RxCross1 size={24} />

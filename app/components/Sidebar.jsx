@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   AiFillGithub,
   AiFillLinkedin,
@@ -60,10 +61,11 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
           <Image
             src="/shirajahmed.png"
             alt="Shiraj Ahmed - Web Developer"
-            className="mx-auto rounded-2xl border-2 border-[#a65fa8]/30 shadow-lg animate-pulse"
+            className="mx-auto rounded-2xl border-2 border-[#a65fa8]/30 shadow-lg"
             height={120}
             width={120}
             quality={90}
+            priority
           />
           <div className="absolute bottom-0 right-0 w-6 h-6 bg-[#a65fa8] rounded-full border-2 border-white dark:border-[#18191d]"></div>
         </div>
@@ -104,6 +106,7 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
               rel="noopener noreferrer"
               className={`p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl transition-all duration-300 transform hover:scale-110 ${social.color}`}
               title={social.label}
+              aria-label={social.label}
             >
               <social.icon size={20} />
             </a>
@@ -159,12 +162,12 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
             © {new Date().getFullYear()} All rights reserved
           </span>
           <br />
-          <a
+          <Link
             href="/privacy-policy"
             className="text-[#a65fa8] hover:text-purple-400 transition-colors underline"
           >
             Privacy Policy
-          </a>
+          </Link>
         </p>
       </div>
     </div>

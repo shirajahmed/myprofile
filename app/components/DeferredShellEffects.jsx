@@ -10,6 +10,10 @@ const FloatingChatbotButton = dynamic(() => import("./FloatingChatbotButton"), {
   ssr: false,
 });
 
+const ScrollProgressBar = dynamic(() => import("./ScrollProgressBar"), {
+  ssr: false,
+});
+
 const FX_STORAGE_KEY = "gravityFxEnabled";
 
 export default function DeferredShellEffects() {
@@ -55,6 +59,7 @@ export default function DeferredShellEffects() {
 
   return (
     <>
+      {mountDecorations && <ScrollProgressBar />}
       {mountDecorations && fxEnabled && <GravityMouseEffect />}
       {mountDecorations && canShowToggle && (
         <button

@@ -60,7 +60,7 @@ export default function ToolPageWrapper({ children, title, description }) {
         aria-label={`Guide and FAQ for ${seo.title}`}
         className="mt-8 grid gap-6 md:grid-cols-2"
       >
-        <div className="bg-white/75 dark:bg-[#131318]/75 backdrop-blur-sm rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-6">
+        <div className="bg-white/75 dark:bg-[#131318]/75 backdrop-blur-sm rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-6 card-hover-lift animate-fadeInUp animate-delay-1">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3 tracking-tight">
             How to Use {seo.title}
           </h2>
@@ -83,7 +83,7 @@ export default function ToolPageWrapper({ children, title, description }) {
               <Link
                 href={`/blog/${seo.slug}`}
                 prefetch={false}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white shadow-sm hover:opacity-95 transition-opacity"
+                className="btn-shimmer inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white shadow-sm hover:opacity-95 transition-opacity"
               >
                 Read the Full Guide →
               </Link>
@@ -91,7 +91,7 @@ export default function ToolPageWrapper({ children, title, description }) {
           )}
         </div>
 
-        <div className="bg-white/75 dark:bg-[#131318]/75 backdrop-blur-sm rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-6">
+        <div className="bg-white/75 dark:bg-[#131318]/75 backdrop-blur-sm rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-6 card-hover-lift animate-fadeInUp animate-delay-2">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3 tracking-tight">
             Frequently Asked Questions
           </h2>
@@ -119,7 +119,7 @@ export default function ToolPageWrapper({ children, title, description }) {
       {seo.relatedLinks && seo.relatedLinks.length > 0 && (
         <section
           aria-label="Related tools"
-          className="mt-6 bg-white/75 dark:bg-[#131318]/75 backdrop-blur-sm rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-5"
+          className="mt-6 bg-white/75 dark:bg-[#131318]/75 backdrop-blur-sm rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-5 animate-fadeInUp animate-delay-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <h2 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">

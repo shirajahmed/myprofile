@@ -51,7 +51,7 @@ export default function TopNavbar({ setShowTools }) {
           <button
             type="button"
             onClick={() => setShowTools(true)}
-            className="ml-2 inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-indigo-600 hover:from-indigo-600 hover:to-[#7c3aed] rounded-lg text-white text-sm font-semibold shadow-sm transition-all duration-200 hover:shadow-md"
+            className="btn-shimmer ml-2 inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-indigo-600 hover:from-indigo-600 hover:to-[#7c3aed] rounded-lg text-white text-sm font-semibold shadow-sm transition-all duration-200 hover:shadow-md"
           >
             <FaTools className="text-xs" />
             <span>Dev Tools</span>

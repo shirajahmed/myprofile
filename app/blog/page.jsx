@@ -20,7 +20,7 @@ export default function BlogPage() {
           {blogPosts.map((post) => (
             <article
               key={post.id}
-              className="bg-white dark:bg-gray-800 rounded-lg shadow-sm dark:shadow-none border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow"
+              className="bg-white dark:bg-gray-800 rounded-lg shadow-sm dark:shadow-none border border-gray-200 dark:border-gray-700 p-6 card-hover-lift"
             >
               <header className="mb-4">
                 <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-2 hover:text-[#7c3aed] dark:hover:text-[#a78bfa] transition-colors">

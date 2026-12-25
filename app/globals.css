@@ -193,5 +193,109 @@ main,
 /* Links */
 a {
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Smooth UX Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-delay-2 {
+  animation-delay: 160ms;
+}
+
+.animate-delay-3 {
+  animation-delay: 240ms;
+}
+
+/* Tactile card lift with subtle violet aura */
+.card-hover-lift {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -10px rgba(124, 58, 237, 0.22);
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+/* Diagonal sheen sweep for primary CTAs */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* Tactile press feedback on buttons */
+button:not(:disabled) {
+  transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+/* Smooth reveal for native <details> FAQ accordions */
+details[open] > p,
+details[open] > div {
+  animation: fadeIn 0.24s ease-out;
+}
+
+/* Respect reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-fadeInUp,
+  .animate-pulse,
+  .message-animation,
+  .recording-animation,
+  details[open] > p,
+  details[open] > div {
+    animation: none !important;
+  }
+
+  .card-hover-lift,
+  .card-hover-lift:hover,
+  .btn-shimmer::after,
+  button:not(:disabled),
+  button:not(:disabled):active {
+    transition: none !important;
+    transform: none !important;
+  }
 }

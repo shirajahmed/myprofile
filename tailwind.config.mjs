@@ -8,10 +8,23 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+      },
       colors: {
-        primary: "#667eea",
-        secondary: "#764ba2",
-        accent: "#f093fb",
+        brand: {
+          DEFAULT: "#7c3aed",
+          light: "#a78bfa",
+          dark: "#6d28d9",
+        },
+        surface: {
+          light: "#ffffff",
+          dark: "#131318",
+        },
+        primary: "#7c3aed",
+        secondary: "#4f46e5",
+        accent: "#a78bfa",
         background: "var(--background)",
         foreground: "var(--foreground)",
       },

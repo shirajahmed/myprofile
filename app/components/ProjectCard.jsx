@@ -53,7 +53,7 @@ const ProjectCard = ({ project }) => {
             setShowDetail(true);
           }
         }}
-        className="group flex flex-col h-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#a65fa8] rounded-xl"
+        className="group flex flex-col h-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7c3aed] rounded-xl"
       >
         {/* Thumbnail */}
         <div className="relative w-full aspect-[16/9] overflow-hidden bg-gray-900">
@@ -72,7 +72,7 @@ const ProjectCard = ({ project }) => {
             <span
               className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-md border ${
                 isOffice
-                  ? "bg-[#a65fa8]/85 text-white border-white/20"
+                  ? "bg-[#7c3aed]/85 text-white border-white/20"
                   : "bg-gray-900/80 text-purple-200 border-purple-400/30"
               }`}
             >
@@ -104,11 +104,11 @@ const ProjectCard = ({ project }) => {
         <div className="p-4 flex flex-col flex-1 justify-between gap-3">
           <div>
             {company && (
-              <p className="text-xs font-medium text-[#a65fa8] mb-1">
+              <p className="text-xs font-medium text-[#7c3aed] mb-1">
                 {company}
               </p>
             )}
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-[#a65fa8] transition-colors line-clamp-1">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-[#7c3aed] transition-colors line-clamp-1">
               {name}
             </h3>
             <p className="mt-1.5 text-sm text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed">
@@ -127,7 +127,7 @@ const ProjectCard = ({ project }) => {
               </span>
             ))}
             {key_techs.length > 4 && (
-              <span className="text-xs px-2 py-0.5 rounded-full bg-[#a65fa8]/10 text-[#a65fa8] font-medium">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-[#7c3aed]/10 text-[#7c3aed] font-medium">
                 +{key_techs.length - 4}
               </span>
             )}
@@ -153,7 +153,7 @@ const ProjectCard = ({ project }) => {
               )}
             </div>
 
-            <span className="inline-flex items-center gap-1 font-semibold text-[#a65fa8] group-hover:translate-x-0.5 transition-transform">
+            <span className="inline-flex items-center gap-1 font-semibold text-[#7c3aed] group-hover:translate-x-0.5 transition-transform">
               Details <AiOutlineArrowRight size={13} />
             </span>
           </div>
@@ -174,12 +174,12 @@ const ProjectCard = ({ project }) => {
             role="dialog"
             aria-modal="true"
             aria-label={name}
-            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#18191d] rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-5 sm:p-7 text-gray-900 dark:text-white"
+            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#131318] rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-5 sm:p-7 text-gray-900 dark:text-white"
           >
             <button
               onClick={() => setShowDetail(false)}
               aria-label="Close project details"
-              className="absolute top-4 right-4 p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-[#a65fa8] hover:text-white text-gray-600 dark:text-gray-300 transition-colors"
+              className="absolute top-4 right-4 p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-[#7c3aed] hover:text-white text-gray-600 dark:text-gray-300 transition-colors"
             >
               <MdClose size={18} />
             </button>
@@ -204,7 +204,7 @@ const ProjectCard = ({ project }) => {
                     (isInternalLink ? (
                       <Link
                         href={deployed_url}
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white font-semibold text-sm hover:opacity-95 transition-opacity"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white font-semibold text-sm hover:opacity-95 transition-opacity"
                       >
                         <AiOutlineGlobal size={16} /> Visit Live
                       </Link>
@@ -213,7 +213,7 @@ const ProjectCard = ({ project }) => {
                         href={deployed_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white font-semibold text-sm hover:opacity-95 transition-opacity"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white font-semibold text-sm hover:opacity-95 transition-opacity"
                       >
                         <AiOutlineGlobal size={16} /> Visit Live
                       </a>
@@ -244,7 +244,7 @@ const ProjectCard = ({ project }) => {
               {/* Right Column: Details */}
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#a65fa8]/15 text-[#a65fa8] border border-[#a65fa8]/30">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#7c3aed]/15 text-[#7c3aed] border border-[#7c3aed]/30">
                     {scope}
                   </span>
                   {company && (
@@ -272,7 +272,7 @@ const ProjectCard = ({ project }) => {
                         >
                           <AiOutlineCheckCircle
                             size={15}
-                            className="text-[#a65fa8] flex-shrink-0 mt-0.5"
+                            className="text-[#7c3aed] flex-shrink-0 mt-0.5"
                           />
                           <span>{item}</span>
                         </li>

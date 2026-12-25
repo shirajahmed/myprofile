@@ -1,6 +1,6 @@
 # Shiraj Ahmed Laskar — Senior Frontend & Full-Stack Web Developer | Shopify & AI Workflow Specialist
 
-> Personal portfolio, client services, SaaS & Shopify projects, technical blog, and 17+ free online developer tools by Shiraj Ahmed Laskar (4 years of experience). Available for freelance, consulting, and remote roles (India / Global).
+> Personal portfolio, client services, SaaS & Shopify projects, technical blog with step-by-step tool guides, and 58 free online developer, AI, SEO, creative, and productivity tools by Shiraj Ahmed Laskar (4 years of experience). Available for freelance, consulting, and remote roles (India / Global).
 
 Shiraj Ahmed Laskar is a Senior Frontend & Full-Stack Web Developer specializing in React.js, Next.js (App Router / SSR), TypeScript, custom Shopify storefronts (Liquid, Online Store 2.0, Storefront APIs), and AI-augmented engineering—including Retrieval-Augmented Generation (RAG) assistants, Model Context Protocol (MCP) workflows, LLM API integrations, and scalable RESTful APIs & payment gateways (Razorpay, Paytm, PhonePe).
 
@@ -20,35 +20,89 @@ Shiraj Ahmed Laskar is a Senior Frontend & Full-Stack Web Developer specializing
 - [Home](https://shirajahmed.com/): Portfolio homepage with service highlights, quick quote/hire CTA, developer widgets, and anonymous chat.
 - [About & Resume](https://shirajahmed.com/about): Full 4-year career history (Amura Marketing Technologies, Tiso Studio / Tijarah360, Digi Carotene), services, and skills.
 - [Projects Portfolio](https://shirajahmed.com/projects): Showcase including Flurid (Multi-Tenant SaaS & RAG AI Platform), Tijarah360 (Retail & Restaurant SaaS), and Full-Stack E-Commerce Suite.
-- [Ideas & Technical Blog](https://shirajahmed.com/blog): Articles on AI in web development, modern React/Next.js essentials, and developer tools.
-- [Developer Tools Hub](https://shirajahmed.com/tools): 17+ free, privacy-friendly browser tools for developers.
+- [Ideas & Technical Blog](https://shirajahmed.com/blog): Core engineering essays plus 58 step-by-step How-To guides and FAQs linked to each online tool.
+- [Developer Tools Hub](https://shirajahmed.com/tools): 58 free, privacy-friendly client-side browser tools for developers, designers, freelancers, and everyday users.
 - [Anonymous Chat](https://shirajahmed.com/chat): Real-time anonymous chat room application.
 
-## Technical Articles
+## Featured Technical Articles
 
 - [AI and the Future of Web Development](https://shirajahmed.com/blog/ai-future-of-web-development): How AI assists code generation, UI/UX personalization, and the evolving role of developers.
 - [Modern Web Development Essentials](https://shirajahmed.com/blog/modern-web-dev-essentials): Deep dive into React, Next.js (SSR/SSG), Tailwind CSS, Git/GitHub, performance, and SEO.
 - [My Favorite Developer Tools for Boosting Productivity](https://shirajahmed.com/blog/my-favorite-dev-tools): Overview of practical utilities including calculators, QR generators, password generators, and code formatters.
+- Plus 58 dedicated tool guides at `https://shirajahmed.com/blog/how-to-*` covering JSON, JWT, Regex, SQL, GraphQL, RAG chunking, Shopify schema, SEO meta tags, CSS, invoices, and productivity workflows.
 
-## Free Online Developer Tools
+## Free Online Tools (58 Client-Side Utilities)
 
-- [Calculator Suite](https://shirajahmed.com/tools/calculator): Advanced online calculator with multiple calculation modes.
-- [Password Generator](https://shirajahmed.com/tools/password-generator): Generate strong, customizable random passwords client-side.
-- [QR Code Generator](https://shirajahmed.com/tools/qr-generator): Create downloadable QR codes for URLs and text.
-- [Color Generator](https://shirajahmed.com/tools/color-generator): Generate and explore color palettes with hex/RGB values.
-- [Username Availability Checker](https://shirajahmed.com/tools/can-i-use-this-username): Check username availability across platforms.
-- [Get Your Info](https://shirajahmed.com/tools/get-your-info): Inspect browser, device, and network/IP client information.
-- [Download Tools](https://shirajahmed.com/tools/download-tools): Media and utility download helpers.
-- [Text Diff Checker](https://shirajahmed.com/tools/text-diff): Compare two text blocks side by side.
-- [Word Counter](https://shirajahmed.com/tools/word-counter): Count words, characters, sentences, and reading time.
-- [Lorem Ipsum Generator](https://shirajahmed.com/tools/lorem-generator): Generate customizable placeholder text.
-- [Markdown Converter](https://shirajahmed.com/tools/markdown-converter): Convert Markdown to clean HTML.
-- [Case Converter](https://shirajahmed.com/tools/case-converter): Convert text between uppercase, lowercase, title case, and more.
-- [Code Tools Hub](https://shirajahmed.com/tools/code-tools): Collection of code formatting and minification utilities.
-- [CSS Minifier](https://shirajahmed.com/tools/code-tools/css-minifier): Minify and beautify CSS stylesheets.
-- [HTML Formatter](https://shirajahmed.com/tools/code-tools/html-formatter): Format and minify HTML markup.
-- [JavaScript Formatter](https://shirajahmed.com/tools/code-tools/js-formatter): Format and minify JavaScript code.
-- [Syntax Highlighter](https://shirajahmed.com/tools/code-tools/syntax-highlighter): Highlight source code syntax for sharing.
+### Code, Data & API
+- [Code Tools Hub](https://shirajahmed.com/tools/code-tools)
+- [JSON Formatter & Validator](https://shirajahmed.com/tools/code-tools/json-formatter)
+- [JavaScript Formatter & Minifier](https://shirajahmed.com/tools/code-tools/js-formatter)
+- [HTML Formatter & Beautifier](https://shirajahmed.com/tools/code-tools/html-formatter)
+- [CSS Minifier & Beautifier](https://shirajahmed.com/tools/code-tools/css-minifier)
+- [Code Syntax Highlighter](https://shirajahmed.com/tools/code-tools/syntax-highlighter)
+- [JSON Schema Validator](https://shirajahmed.com/tools/json-schema-validator)
+- [JSONPath Playground](https://shirajahmed.com/tools/json-path-playground)
+- [JSON to CSV Converter](https://shirajahmed.com/tools/json-to-csv)
+- [SQL Formatter & Beautifier](https://shirajahmed.com/tools/sql-formatter)
+- [GraphQL Formatter & Validator](https://shirajahmed.com/tools/graphql-formatter)
+- [cURL to Fetch Converter](https://shirajahmed.com/tools/curl-to-fetch)
+- [Regex Tester & Debugger](https://shirajahmed.com/tools/regex-tester)
+- [Cron Expression Parser](https://shirajahmed.com/tools/cron-parser)
+- [UUID, ULID & NanoID Generator](https://shirajahmed.com/tools/id-generator)
+- [URL Parser & Query Builder](https://shirajahmed.com/tools/url-parser)
+- [Unix Timestamp Converter](https://shirajahmed.com/tools/timestamp-converter)
+- [HTTP Status Codes Reference](https://shirajahmed.com/tools/http-status-codes)
+- [.env to JSON / Docker Converter](https://shirajahmed.com/tools/env-converter)
+
+### AI, SEO & Shopify
+- [AI Prompt Token Estimator](https://shirajahmed.com/tools/prompt-token-estimator)
+- [RAG Chunk Visualizer](https://shirajahmed.com/tools/rag-chunk-visualizer)
+- [AI System Prompt Builder](https://shirajahmed.com/tools/ai-system-prompt-builder)
+- [Shopify Section Schema Generator](https://shirajahmed.com/tools/shopify-schema-generator)
+- [SEO Meta Tag Generator](https://shirajahmed.com/tools/meta-tag-generator)
+- [robots.txt & Sitemap Generator](https://shirajahmed.com/tools/robots-sitemap-generator)
+
+### Security & Network
+- [Secure Password Generator](https://shirajahmed.com/tools/password-generator)
+- [JWT Decoder & Inspector](https://shirajahmed.com/tools/jwt-decoder)
+- [Base64, URL & Hash Encoder/Decoder](https://shirajahmed.com/tools/encoder-decoder)
+- [CSP Header Generator](https://shirajahmed.com/tools/csp-generator)
+- [Browser & IP Info Checker](https://shirajahmed.com/tools/get-your-info)
+- [Username Availability Checker](https://shirajahmed.com/tools/can-i-use-this-username)
+
+### Creative, CSS & UI
+- [Color Palette Generator](https://shirajahmed.com/tools/color-generator)
+- [CSS Shadows, Gradients & Radius Generator](https://shirajahmed.com/tools/css-generator)
+- [Glassmorphism CSS Generator](https://shirajahmed.com/tools/glassmorphism-generator)
+- [Flexbox & CSS Grid Playground](https://shirajahmed.com/tools/flexbox-grid-playground)
+- [SVG to JSX Converter](https://shirajahmed.com/tools/svg-to-jsx)
+- [Code Snippet Image Generator](https://shirajahmed.com/tools/code-snippet-image)
+- [ASCII Banner Generator](https://shirajahmed.com/tools/ascii-banner-generator)
+- [GitHub README Builder](https://shirajahmed.com/tools/readme-builder)
+- [Commit & PR Message Builder](https://shirajahmed.com/tools/commit-pr-builder)
+- [Code Typing Speed Test](https://shirajahmed.com/tools/code-typing-test)
+
+### Text, Docs & Media Utilities
+- [Text Diff Checker](https://shirajahmed.com/tools/text-diff)
+- [Word & Character Counter](https://shirajahmed.com/tools/word-counter)
+- [Text Case Converter](https://shirajahmed.com/tools/case-converter)
+- [Lorem Ipsum Generator](https://shirajahmed.com/tools/lorem-generator)
+- [Markdown to HTML Converter](https://shirajahmed.com/tools/markdown-converter)
+- [QR Code Generator](https://shirajahmed.com/tools/qr-generator)
+- [Client-Side Image Compressor](https://shirajahmed.com/tools/image-compressor)
+- [Media & Utility Download Tools](https://shirajahmed.com/tools/download-tools)
+
+### Productivity, Finance & Everyday
+- [Calculator Suite](https://shirajahmed.com/tools/calculator)
+- [Loan & EMI Calculator](https://shirajahmed.com/tools/emi-calculator)
+- [Freelance Rate Calculator](https://shirajahmed.com/tools/freelance-rate-calculator)
+- [Free Invoice Generator](https://shirajahmed.com/tools/invoice-generator)
+- [Unit Converter](https://shirajahmed.com/tools/unit-converter)
+- [Pomodoro Focus Timer](https://shirajahmed.com/tools/pomodoro-timer)
+- [World Clock & Timezone Planner](https://shirajahmed.com/tools/world-clock)
+- [Daily Habit Tracker](https://shirajahmed.com/tools/habit-tracker)
+- [Daily Agenda Planner](https://shirajahmed.com/tools/agenda-planner)
+- [Random Decision Wheel](https://shirajahmed.com/tools/decision-wheel)
 
 ## Contact & Lead Inquiries
 

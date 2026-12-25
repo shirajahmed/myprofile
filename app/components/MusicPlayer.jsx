@@ -65,6 +65,7 @@ const MusicPlayer = () => {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const audio = new Audio();
+      audio.preload = "none";
       audioRef.current = audio;
       audio.volume = volume;
       abortControllerRef.current = new AbortController();
@@ -93,7 +94,7 @@ const MusicPlayer = () => {
     }
   }, []);
 
-  const loadNewSong = useCallback(async () => {
+  const loadNewSong = useCallback(async (autoPlay = false) => {
     if (!audioRef.current) return;
 
     try {
@@ -108,7 +109,7 @@ const MusicPlayer = () => {
       await audio.load();
       setCurrentTime(0);
 
-      if (isMounted.current && isPlayingRef.current) {
+      if (isMounted.current && (autoPlay || isPlayingRef.current)) {
         await audio.play();
         setIsPlaying(true);
       }
@@ -123,8 +124,13 @@ const MusicPlayer = () => {
   }, [currentSongIndex, songs]);
 
   useEffect(() => {
-    loadNewSong();
-  }, [currentSongIndex]);
+    if (isPlayingRef.current) {
+      loadNewSong(true);
+    } else if (audioRef.current) {
+      audioRef.current.src = "";
+      setCurrentTime(0);
+    }
+  }, [currentSongIndex, loadNewSong]);
 
   const togglePlayPause = async () => {
     if (!audioRef.current) return;
@@ -132,10 +138,15 @@ const MusicPlayer = () => {
     try {
       if (isPlaying) {
         await audioRef.current.pause();
+        setIsPlaying(false);
       } else {
-        await audioRef.current.play();
+        if (!audioRef.current.src || audioRef.current.src === window.location.href) {
+          await loadNewSong(true);
+        } else {
+          await audioRef.current.play();
+          setIsPlaying(true);
+        }
       }
-      setIsPlaying(!isPlaying);
     } catch (error) {
       console.error("Error toggling playback:", error);
       setIsPlaying(false);
@@ -181,18 +192,18 @@ const MusicPlayer = () => {
   const currentSong = songs[currentSongIndex];
 
   return (
-    <div className="bg-gray-100 dark:bg-[#18191d] border border-gray-200 dark:border-gray-700 rounded-lg p-3 shadow-lg">
+    <div className="bg-gray-100 dark:bg-[#131318] border border-gray-200 dark:border-gray-700 rounded-lg p-3 shadow-lg">
       {/* Compact Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 bg-[#a65fa8] rounded-full animate-pulse"></div>
+          <div className="w-2 h-2 bg-[#7c3aed] rounded-full animate-pulse"></div>
           <span className="text-black dark:text-white text-sm font-medium">
             {currentSong.title}
           </span>
         </div>
         <button
           onClick={() => setShowInfo(!showInfo)}
-          className="text-gray-500 dark:text-gray-400 hover:text-[#a65fa8] transition-colors text-xs"
+          className="text-gray-500 dark:text-gray-400 hover:text-[#7c3aed] transition-colors text-xs"
           title="Why music?"
         >
           <FaInfoCircle />
@@ -203,7 +214,7 @@ const MusicPlayer = () => {
       {showInfo && (
         <div className="mb-3 p-2 bg-gray-200 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-xs text-gray-600 dark:text-gray-300">
           <p>
-            <strong className="text-[#a65fa8]">Why music?</strong> Creates a
+            <strong className="text-[#7c3aed]">Why music?</strong> Creates a
             relaxing atmosphere, keeps you engaged, and shows attention to UX
             design. Optional and controllable.
           </p>
@@ -218,7 +229,7 @@ const MusicPlayer = () => {
           onClick={handleProgressClick}
         >
           <div
-            className="h-1 bg-[#a65fa8] rounded-full transition-all duration-300"
+            className="h-1 bg-[#7c3aed] rounded-full transition-all duration-300"
             style={{ width: `${(currentTime / duration) * 100 || 0}%` }}
           />
         </div>
@@ -242,7 +253,7 @@ const MusicPlayer = () => {
 
           <button
             onClick={togglePlayPause}
-            className="bg-[#a65fa8] text-white p-2 rounded-full hover:bg-[#a65fa8]/80 transition-all transform hover:scale-105"
+            className="bg-[#7c3aed] text-white p-2 rounded-full hover:bg-[#7c3aed]/80 transition-all transform hover:scale-105"
             disabled={isLoading}
             title={isPlaying ? "Pause" : "Play"}
           >
@@ -280,7 +291,7 @@ const MusicPlayer = () => {
             onClick={handleVolumeChange}
           >
             <div
-              className="h-1 bg-[#a65fa8] rounded-full transition-all duration-200"
+              className="h-1 bg-[#7c3aed] rounded-full transition-all duration-200"
               style={{ width: `${isMuted ? 0 : volume * 100}%` }}
             />
           </div>

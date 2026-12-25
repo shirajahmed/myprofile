@@ -47,53 +47,9 @@ export async function GET() {
   }
 }
 
-export async function POST(request) {
-  try {
-    const { question, answer } = await request.json();
-
-    if (!API_KEY || !SHEET_ID) {
-      return NextResponse.json(
-        { error: "Google Sheets API not configured" },
-        { status: 500 }
-      );
-    }
-
-    if (!question || !answer) {
-      return NextResponse.json(
-        { error: "Question and answer are required" },
-        { status: 400 }
-      );
-    }
-
-    const range = "Sheet1!A:B";
-    const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${range}:append?key=${API_KEY}&valueInputOption=RAW`;
-
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        values: [[question, answer]],
-      }),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Failed to add knowledge: ${response.status}`);
-    }
-
-    const result = await response.json();
-
-    return NextResponse.json({
-      success: true,
-      message: "Knowledge added successfully",
-      data: result,
-    });
-  } catch (error) {
-    console.error("Error adding knowledge:", error);
-    return NextResponse.json(
-      { error: "Failed to add knowledge to Google Sheets" },
-      { status: 500 }
-    );
-  }
+export async function POST() {
+  return NextResponse.json(
+    { error: "Method not allowed" },
+    { status: 405 }
+  );
 }

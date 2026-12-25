@@ -61,7 +61,7 @@ export default function FloatingChatbotButton() {
           >
             <motion.button
               onClick={toggleChatbot}
-              className="bg-gradient-to-r from-[#a65fa8] to-purple-600 hover:from-purple-600 hover:to-[#a65fa8] text-white p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-110 group"
+              className="bg-gradient-to-r from-[#7c3aed] to-indigo-600 hover:from-indigo-600 hover:to-[#7c3aed] text-white p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-110 group"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               title="Open AI Chatbot"
@@ -91,36 +91,34 @@ export default function FloatingChatbotButton() {
 
             {/* Chatbot Modal Window */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: 100 }}
+              initial={{ opacity: 0, scale: 0.92, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: 100 }}
-              className="fixed z-50 inset-4 md:inset-8 lg:inset-16 xl:left-1/4 xl:right-1/4 xl:top-16 xl:bottom-16"
-              style={{ height: "90vh", maxHeight: "100vh", overflowY: "auto" }}
+              exit={{ opacity: 0, scale: 0.92, y: 30 }}
+              className="fixed z-50 inset-4 sm:inset-6 md:inset-10 lg:inset-y-12 lg:inset-x-1/4 flex flex-col"
             >
-              <div className="w-full h-full bg-white dark:bg-[#18191d] rounded-2xl shadow-2xl overflow-hidden relative border border-gray-200 dark:border-gray-700">
+              <div className="w-full h-full bg-white dark:bg-[#131318] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-gray-200 dark:border-gray-700">
                 {/* Header */}
-                <div className="absolute top-0 left-0 right-0 z-10 bg-gradient-to-r from-[#a65fa8] to-purple-600 py-3 px-4 flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <FaComments className="text-white text-2xl" />
-                    <h2 className="text-white text-xl font-bold">
-                      🤖 Voice Chatbot
+                <div className="bg-gradient-to-r from-[#7c3aed] to-indigo-600 py-3 px-5 flex items-center justify-between flex-shrink-0">
+                  <div className="flex items-center space-x-2.5">
+                    <FaComments className="text-white text-xl" />
+                    <h2 className="text-white text-base sm:text-lg font-bold tracking-tight">
+                      Voice &amp; AI Assistant
                     </h2>
                   </div>
                   <button
+                    type="button"
                     onClick={toggleChatbot}
-                    className="text-white hover:text-gray-200 transition-colors p-2 rounded-full hover:bg-white/10"
+                    className="text-white hover:text-gray-200 transition-colors p-1.5 rounded-full hover:bg-white/15"
                     title="Close Chatbot"
                     aria-label="Close Chatbot"
                   >
-                    <FaTimes size={20} />
+                    <FaTimes size={18} />
                   </button>
                 </div>
 
                 {/* Chatbot Content */}
-                <div className="pt-[60px] h-full">
-                  <div className="h-full">
-                    <Chatbot />
-                  </div>
+                <div className="flex-1 min-h-0">
+                  <Chatbot />
                 </div>
               </div>
             </motion.div>

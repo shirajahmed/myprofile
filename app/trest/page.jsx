@@ -102,12 +102,12 @@ export default function TrestPage() {
         >
           {/* Header Section */}
           <motion.div variants={fadeInUp} className="text-center sm:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#a65fa8]/10 border border-[#a65fa8]/30 text-[#a65fa8] text-sm font-medium mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#7c3aed] text-sm font-medium mb-3">
               <span>🎬</span>
               <span>Featured Stream</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-              Trest <span className="text-[#a65fa8]">Video Showcase</span>
+              Trest <span className="text-[#7c3aed]">Video Showcase</span>
             </h1>
             <p className="mt-2 text-gray-600 dark:text-gray-300 text-base sm:text-lg">
               Interactive video stream and multimedia experience powered by Cliprame.
@@ -134,14 +134,14 @@ export default function TrestPage() {
             className="grid grid-cols-2 sm:grid-cols-4 gap-4"
           >
             {[
-              { label: "Duration", val: "12m 45s", icon: <FaClock className="text-[#a65fa8]" /> },
-              { label: "Quality", val: "4K UHD 60fps", icon: <FaPlay className="text-[#a65fa8]" /> },
-              { label: "Type", val: "Interactive Demo", icon: <FaLayerGroup className="text-[#a65fa8]" /> },
+              { label: "Duration", val: "12m 45s", icon: <FaClock className="text-[#7c3aed]" /> },
+              { label: "Quality", val: "4K UHD 60fps", icon: <FaPlay className="text-[#7c3aed]" /> },
+              { label: "Type", val: "Interactive Demo", icon: <FaLayerGroup className="text-[#7c3aed]" /> },
               { label: "Status", val: "Verified Stream", icon: <FaCheckCircle className="text-emerald-500" /> },
             ].map((metric, i) => (
               <div
                 key={i}
-                className="bg-gray-100/60 dark:bg-[#18191d] border border-gray-200 dark:border-gray-800 rounded-xl p-4 flex flex-col justify-between"
+                className="bg-gray-100/60 dark:bg-[#131318] border border-gray-200 dark:border-gray-800 rounded-xl p-4 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs uppercase font-semibold text-gray-500 dark:text-gray-400 tracking-wider">
@@ -168,7 +168,7 @@ export default function TrestPage() {
               {dummyFeatures.map((feat, i) => (
                 <div
                   key={i}
-                  className="p-5 rounded-xl bg-gray-100/50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700/60 hover:border-[#a65fa8]/40 transition-all duration-300"
+                  className="p-5 rounded-xl bg-gray-100/50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700/60 hover:border-[#7c3aed]/40 transition-all duration-300"
                 >
                   <div className="text-2xl mb-2">{feat.icon}</div>
                   <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-1">
@@ -190,14 +190,14 @@ export default function TrestPage() {
                 Chapter Breakdown
               </h2>
             </div>
-            <div className="divide-y divide-gray-200 dark:divide-gray-800 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-100/30 dark:bg-[#18191d]/60 overflow-hidden">
+            <div className="divide-y divide-gray-200 dark:divide-gray-800 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-100/30 dark:bg-[#131318]/60 overflow-hidden">
               {dummyChapters.map((chapter, i) => (
                 <div
                   key={i}
                   className="flex flex-col sm:flex-row sm:items-center justify-between p-4 gap-2 hover:bg-gray-200/40 dark:hover:bg-gray-800/50 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-[#a65fa8]/15 text-[#a65fa8] border border-[#a65fa8]/30">
+                    <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-md bg-[#7c3aed]/15 text-[#7c3aed] border border-[#7c3aed]/30">
                       {chapter.time}
                     </span>
                     <span className="font-semibold text-gray-800 dark:text-white">
@@ -215,12 +215,12 @@ export default function TrestPage() {
           {/* Dummy Section 4: Architecture & Integration Notes */}
           <motion.div variants={fadeInUp} className="space-y-4">
             <div className="flex items-center gap-3">
-              <FaCode className="text-[#a65fa8] text-xl" />
+              <FaCode className="text-[#7c3aed] text-xl" />
               <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
                 Integration Architecture
               </h2>
             </div>
-            <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-100/60 dark:bg-[#18191d] p-5 space-y-3">
+            <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-100/60 dark:bg-[#131318] p-5 space-y-3">
               <p className="text-sm text-gray-600 dark:text-gray-300">
                 The embedded player dynamically mounts using Next.js client-side script orchestration,
                 invoking the global scan dispatcher to instantiate responsive aspect ratios:
@@ -244,7 +244,7 @@ export default function TrestPage() {
           {/* Dummy Section 5: Frequently Asked Questions */}
           <motion.div variants={fadeInUp} className="space-y-4">
             <div className="flex items-center gap-3">
-              <FaQuestionCircle className="text-[#a65fa8] text-xl" />
+              <FaQuestionCircle className="text-[#7c3aed] text-xl" />
               <h2 className="text-2xl font-bold text-gray-800 dark:text-white">
                 Frequently Asked Questions
               </h2>
@@ -254,13 +254,13 @@ export default function TrestPage() {
                 <div
                   key={idx}
                   onClick={() => toggleFaq(idx)}
-                  className="cursor-pointer rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-100/50 dark:bg-[#18191d]/60 p-4 transition-colors hover:border-[#a65fa8]/40"
+                  className="cursor-pointer rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-100/50 dark:bg-[#131318]/60 p-4 transition-colors hover:border-[#7c3aed]/40"
                 >
                   <div className="flex justify-between items-center">
                     <h3 className="font-semibold text-gray-800 dark:text-white text-base">
                       {faq.q}
                     </h3>
-                    <span className="text-[#a65fa8] font-bold text-lg">
+                    <span className="text-[#7c3aed] font-bold text-lg">
                       {activeFaq === idx ? "−" : "+"}
                     </span>
                   </div>
@@ -277,7 +277,7 @@ export default function TrestPage() {
           {/* Dummy Section 6: Action & Navigation Hub */}
           <motion.div
             variants={fadeInUp}
-            className="p-6 rounded-2xl bg-gradient-to-br from-[#a65fa8]/15 via-purple-500/10 to-transparent border border-[#a65fa8]/30 flex flex-col sm:flex-row items-center justify-between gap-6"
+            className="p-6 rounded-2xl bg-gradient-to-br from-[#7c3aed]/15 via-indigo-500/10 to-transparent border border-[#7c3aed]/30 flex flex-col sm:flex-row items-center justify-between gap-6"
           >
             <div>
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
@@ -290,7 +290,7 @@ export default function TrestPage() {
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <Link
                 href="/projects"
-                className="flex-1 sm:flex-initial text-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white font-medium shadow-md hover:scale-105 transition-all text-sm"
+                className="flex-1 sm:flex-initial text-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white font-medium shadow-md hover:scale-105 transition-all text-sm"
               >
                 View Projects
               </Link>

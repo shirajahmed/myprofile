@@ -44,10 +44,15 @@ export default function WeatherCard() {
   }, []);
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 flex flex-col gap-3">
-      <h2 className="text-xl font-bold text-gray-800 dark:text-white flex items-center gap-2">
-        🌤️ Weather
-      </h2>
+    <div className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 hover:border-[#7c3aed]/50 p-5 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+          🌤️ Local Weather
+        </h2>
+        <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#7c3aed]/15 text-[#7c3aed] dark:text-[#a78bfa]">
+          Live
+        </span>
+      </div>
 
       {error && (
         <p className="text-red-400 text-sm">{error}</p>

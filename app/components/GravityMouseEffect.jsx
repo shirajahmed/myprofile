@@ -11,7 +11,7 @@ const GravityMouseEffect = () => {
 
   // Configuration
   const CONFIG = {
-    MAX_OBJECTS: 60,
+    MAX_OBJECTS: 36,
     MAX_GRAVITY: 6.0,
     IDLE_THRESHOLD: 1.5,
     GRAVITY_INCREASE_RATE: 0.12,
@@ -584,7 +584,7 @@ const GravityMouseEffect = () => {
     // Defer particle initialization & animation loop until after initial paint
     let startTimer = null;
     const startEffect = () => {
-      createParticles(40);
+      createParticles(24);
       document.addEventListener("mousemove", handleMouseMoveWrapper, { passive: true });
       document.addEventListener("mouseenter", handleMouseEnter);
       document.addEventListener("mouseleave", handleMouseLeave);

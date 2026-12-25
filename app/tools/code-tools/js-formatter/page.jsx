@@ -1,104 +1,217 @@
-
-
 'use client';
-import { useState } from 'react';
-import ToolPageWrapper from '../../../components/ToolPageWrapper';
+import { CodeFormatterTool } from '../../../components/ToolUI';
+
+const SAMPLE_JS = `function greet(user){const msg="Hello, "+user.name+"!";if(user.active){console.log(msg);return {ok:true,message:msg};}return {ok:false};}`;
+
+const validateBrackets = (code) => {
+  const stack = [];
+  const pairs = { ')': '(', '}': '{', ']': '[' };
+  let inString = null;
+  let inLineComment = false;
+  let inBlockComment = false;
+
+  for (let i = 0; i < code.length; i++) {
+    const ch = code[i];
+    const next = code[i + 1];
+
+    if (inLineComment) {
+      if (ch === '\n') inLineComment = false;
+      continue;
+    }
+    if (inBlockComment) {
+      if (ch === '*' && next === '/') {
+        inBlockComment = false;
+        i++;
+      }
+      continue;
+    }
+    if (inString) {
+      if (ch === inString && code[i - 1] !== '\\') inString = null;
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      inLineComment = true;
+      i++;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      inBlockComment = true;
+      i++;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      inString = ch;
+      continue;
+    }
+    if (ch === '(' || ch === '{' || ch === '[') {
+      stack.push(ch);
+    } else if (ch === ')' || ch === '}' || ch === ']') {
+      if (stack.pop() !== pairs[ch]) {
+        return `Warning: Unmatched "${ch}" detected at character ${i + 1}. Output may need manual review.`;
+      }
+    }
+  }
+  if (inString) return `Warning: Unclosed string literal (${inString}).`;
+  if (stack.length > 0) return `Warning: ${stack.length} unclosed bracket(s) (${stack.join(' ')}).`;
+  return '';
+};
+
+const formatJS = (js, indentStr = '  ') => {
+  let out = '';
+  let depth = 0;
+  let inString = null;
+  let inLineComment = false;
+  let inBlockComment = false;
+
+  for (let i = 0; i < js.length; i++) {
+    const ch = js[i];
+    const next = js[i + 1];
+
+    if (inLineComment) {
+      out += ch;
+      if (ch === '\n') {
+        inLineComment = false;
+        out += indentStr.repeat(depth);
+      }
+      continue;
+    }
+    if (inBlockComment) {
+      out += ch;
+      if (ch === '*' && next === '/') {
+        out += '/';
+        i++;
+        inBlockComment = false;
+      }
+      continue;
+    }
+    if (inString) {
+      out += ch;
+      if (ch === inString && js[i - 1] !== '\\') inString = null;
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      inLineComment = true;
+      out += '//';
+      i++;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      inBlockComment = true;
+      out += '/*';
+      i++;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      inString = ch;
+      out += ch;
+      continue;
+    }
+
+    if (ch === '{') {
+      depth++;
+      out = out.trimEnd() + ' {\n' + indentStr.repeat(depth);
+    } else if (ch === '}') {
+      depth = Math.max(0, depth - 1);
+      out = out.trimEnd() + '\n' + indentStr.repeat(depth) + '}';
+      if (next && next !== ';' && next !== ',' && next !== ')' && next !== '}') {
+        out += '\n' + indentStr.repeat(depth);
+      }
+    } else if (ch === ';') {
+      out += ';\n' + indentStr.repeat(depth);
+    } else if (ch === '\n') {
+      if (!out.endsWith('\n' + indentStr.repeat(depth))) {
+        out = out.trimEnd() + '\n' + indentStr.repeat(depth);
+      }
+    } else if (ch === ' ' || ch === '\t') {
+      if (!out.endsWith(' ') && !out.endsWith('\n') && !out.endsWith(indentStr)) {
+        out += ' ';
+      }
+    } else {
+      out += ch;
+    }
+  }
+
+  return out
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+$/g, ''))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+};
+
+const minifyJS = (js) => {
+  let out = '';
+  let inString = null;
+  let inLineComment = false;
+  let inBlockComment = false;
+
+  for (let i = 0; i < js.length; i++) {
+    const ch = js[i];
+    const next = js[i + 1];
+
+    if (inLineComment) {
+      if (ch === '\n') inLineComment = false;
+      continue;
+    }
+    if (inBlockComment) {
+      if (ch === '*' && next === '/') {
+        inBlockComment = false;
+        i++;
+      }
+      continue;
+    }
+    if (inString) {
+      out += ch;
+      if (ch === inString && js[i - 1] !== '\\') inString = null;
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      inLineComment = true;
+      i++;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      inBlockComment = true;
+      i++;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      inString = ch;
+      out += ch;
+      continue;
+    }
+    if (/\s/.test(ch)) {
+      const prev = out[out.length - 1];
+      if (prev && /[a-zA-Z0-9_$]/.test(prev) && next && /[a-zA-Z0-9_$]/.test(next)) {
+        out += ' ';
+      }
+      continue;
+    }
+    out += ch;
+  }
+
+  return out.trim();
+};
 
 export default function JSFormatter() {
-  const [input, setInput] = useState('');
-  const [output, setOutput] = useState('');
-  const [mode, setMode] = useState('format');
-
-  const formatJS = (js) => {
-    let formatted = js;
-    let indent = 0;
-    const tab = '  ';
-    
-    // Basic formatting
-    formatted = formatted
-      .replace(/;/g, ';\n')
-      .replace(/{/g, ' {\n')
-      .replace(/}/g, '\n}\n')
-      .replace(/,/g, ',\n');
-    
-    const lines = formatted.split('\n');
-    const result = [];
-    
-    lines.forEach(line => {
-      const trimmed = line.trim();
-      if (!trimmed) return;
-      
-      if (trimmed === '}' || trimmed.startsWith('}')) {
-        indent = Math.max(0, indent - 1);
-      }
-      
-      result.push(tab.repeat(indent) + trimmed);
-      
-      if (trimmed.endsWith('{')) {
-        indent++;
-      }
-    });
-    
-    return result.join('\n');
-  };
-
-  const minifyJS = (js) => {
-    return js
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/\/\/.*$/gm, '')
-      .replace(/\s+/g, ' ')
-      .replace(/;\s*}/g, '}')
-      .replace(/\s*{\s*/g, '{')
-      .replace(/;\s*/g, ';')
-      .replace(/,\s*/g, ',')
-      .trim();
-  };
-
-  const handleProcess = () => {
-    if (!input.trim()) return;
-    const result = mode === 'format' ? formatJS(input) : minifyJS(input);
-    setOutput(result);
-  };
-
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(output);
-  };
-
   return (
-    <ToolPageWrapper title="⚡ JavaScript Formatter & Minifier" description="Format or minify your JavaScript code">
-      <div className="space-y-4">
-        <div className="flex gap-2">
-          {['format', 'minify'].map((m) => (
-            <button key={m} onClick={() => setMode(m)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors capitalize ${mode === m ? 'bg-[#a65fa8] text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}>
-              {m}
-            </button>
-          ))}
-        </div>
-        <div className="grid md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Input JavaScript:</label>
-            <textarea value={input} onChange={(e) => setInput(e.target.value)}
-              className="w-full h-64 p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg font-mono text-sm text-gray-800 dark:text-white resize-none focus:ring-2 focus:ring-[#a65fa8] focus:outline-none"
-              placeholder="Paste your JavaScript code here..." />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Output:</label>
-            <textarea value={output} readOnly
-              className="w-full h-64 p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg font-mono text-sm text-gray-800 dark:text-white resize-none"
-              placeholder="Processed JavaScript will appear here..." />
-          </div>
-        </div>
-        <div className="flex gap-3">
-          <button onClick={handleProcess} className="px-5 py-2 bg-[#a65fa8] hover:bg-purple-700 text-white rounded-lg text-sm font-medium transition-colors">
-            {mode === 'format' ? 'Format JS' : 'Minify JS'}
-          </button>
-          <button onClick={copyToClipboard} disabled={!output}
-            className="px-5 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50">
-            Copy Output
-          </button>
-        </div>
-      </div>
-    </ToolPageWrapper>
+    <CodeFormatterTool
+      title="⚡ JavaScript Formatter & Minifier"
+      description="String- and comment-safe JS formatter/minifier with bracket validation and export"
+      languageLabel="JavaScript"
+      fileExtension="js"
+      mimeType="application/javascript;charset=utf-8"
+      defaultMode="format"
+      sampleCode={SAMPLE_JS}
+      onValidate={validateBrackets}
+      modes={[
+        { id: 'format', label: 'Format', actionLabel: 'Format JS' },
+        { id: 'minify', label: 'Minify', actionLabel: 'Minify JS' },
+      ]}
+      onProcess={(input, mode, indentStr) =>
+        mode === 'format' ? formatJS(input, indentStr) : minifyJS(input)
+      }
+      placeholder="Paste your JavaScript code here..."
+    />
   );
 }

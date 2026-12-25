@@ -23,8 +23,8 @@ export default function BlogPage() {
               className="bg-white dark:bg-gray-800 rounded-lg shadow-sm dark:shadow-none border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow"
             >
               <header className="mb-4">
-                <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-2 hover:text-[#a65fa8] dark:hover:text-[#c77dc9] transition-colors">
-                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-2 hover:text-[#7c3aed] dark:hover:text-[#a78bfa] transition-colors">
+                  <Link href={`/blog/${post.slug}`} prefetch={false}>{post.title}</Link>
                 </h2>
                 <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
                   <time dateTime={post.date}>
@@ -37,7 +37,7 @@ export default function BlogPage() {
                   {post.category && (
                     <>
                       <span className="mx-2">•</span>
-                      <span className="bg-[#a65fa8]/15 text-[#a65fa8] dark:text-[#c77dc9] text-xs font-medium px-2.5 py-0.5 rounded-full">
+                      <span className="bg-[#7c3aed]/15 text-[#7c3aed] dark:text-[#a78bfa] text-xs font-medium px-2.5 py-0.5 rounded-full">
                         {post.category}
                       </span>
                     </>
@@ -54,7 +54,7 @@ export default function BlogPage() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 bg-[#a65fa8]/10 text-[#a65fa8] dark:text-[#c77dc9] text-sm rounded-full border border-[#a65fa8]/20"
+                      className="px-3 py-1 bg-[#7c3aed]/10 text-[#7c3aed] dark:text-[#a78bfa] text-sm rounded-full border border-[#7c3aed]/20"
                     >
                       {tag}
                     </span>
@@ -62,7 +62,8 @@ export default function BlogPage() {
                 </div>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="text-[#a65fa8] dark:text-[#c77dc9] hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-colors"
+                  prefetch={false}
+                  className="text-[#7c3aed] dark:text-[#a78bfa] hover:text-purple-700 dark:hover:text-purple-300 font-medium transition-colors"
                 >
                   Read more →
                 </Link>

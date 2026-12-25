@@ -493,21 +493,21 @@ export default function Chat() {
     <div className="h-screen flex flex-col align-center justify-center p-4 w-full mx-auto">
       {!joined ? (
         <div className="flex-1 flex items-center justify-center">
-          <div className="bg-white/80 dark:bg-[#18191d]/80 backdrop-blur-sm shadow-md rounded-2xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 w-96">
-            <h1 className="text-2xl font-bold mb-6 text-center text-[#a65fa8]">
+          <div className="bg-white/80 dark:bg-[#131318]/80 backdrop-blur-sm shadow-md rounded-2xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 w-96">
+            <h1 className="text-2xl font-bold mb-6 text-center text-[#7c3aed]">
               Anonymous Chat
             </h1>
             <input
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
               placeholder="Enter your name"
-              className="my-2 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-[#a65fa8] focus:border-[#a65fa8] text-gray-900 dark:text-white"
+              className="my-2 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-[#7c3aed] focus:border-[#7c3aed] text-gray-900 dark:text-white"
             />
             <input
               value={chatId}
               onChange={(e) => setChatId(e.target.value)}
               placeholder="Enter Chat ID to join"
-              className="my-4 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-[#a65fa8] focus:border-[#a65fa8] text-gray-900 dark:text-white"
+              className="my-4 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-[#7c3aed] focus:border-[#7c3aed] text-gray-900 dark:text-white"
             />
             <div className="flex gap-3">
               <button
@@ -518,7 +518,7 @@ export default function Chat() {
               </button>
               <button
                 onClick={joinChat}
-                className="flex-1 bg-gradient-to-r from-[#a65fa8] to-purple-600 hover:from-purple-600 hover:to-[#a65fa8] transition-all duration-300 transform hover:scale-105 text-white py-3 rounded-lg font-medium"
+                className="flex-1 bg-gradient-to-r from-[#7c3aed] to-indigo-600 hover:from-indigo-600 hover:to-[#7c3aed] transition-all duration-300 transform hover:scale-105 text-white py-3 rounded-lg font-medium"
               >
                 Join Chat
               </button>
@@ -542,7 +542,7 @@ export default function Chat() {
         </div>
       ) : (
         <>
-          <div className="bg-white/80 dark:bg-[#18191d]/80 backdrop-blur-sm shadow-md text-gray-900 dark:text-white p-4 flex justify-between items-center mx-auto w-full max-w-[769px]">
+          <div className="bg-white/80 dark:bg-[#131318]/80 backdrop-blur-sm shadow-md text-gray-900 dark:text-white p-4 flex justify-between items-center mx-auto w-full max-w-[769px]">
             <div>
               <h2 className="font-semibold capitalize text-gray-900 dark:text-white">
                 {userName}
@@ -551,7 +551,7 @@ export default function Chat() {
                 Chat ID: {chatId}
                 <button
                   onClick={handleCopyChatId}
-                  className="ml-2 p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#a65fa8]"
+                  className="ml-2 p-1 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7c3aed]"
                 >
                   📋
                 </button>
@@ -578,7 +578,7 @@ export default function Chat() {
             </div>
           </div>
 
-          <div className="h-screen flex-1 overflow-y-auto p-4 h-full bg-white/80 dark:bg-[#18191d]/80 backdrop-blur-sm shadow-md p-6 shadow-lg border-t border-gray-200 dark:border-gray-700 mx-auto w-full max-w-[769px]">
+          <div className="h-screen flex-1 overflow-y-auto p-4 h-full bg-white/80 dark:bg-[#131318]/80 backdrop-blur-sm shadow-md p-6 shadow-lg border-t border-gray-200 dark:border-gray-700 mx-auto w-full max-w-[769px]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -594,12 +594,12 @@ export default function Chat() {
                   <div
                     className={`max-w-xs lg:max-w-md ${
                       msg.userId === userId
-                        ? "bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden hover:border-[#a65fa8]/30 transition-all duration-300 hover:shadow-lg"
-                        : "bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden hover:border-[#a65fa8]/30 transition-all duration-300 hover:shadow-lg text-gray-800 dark:text-white"
+                        ? "bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden hover:border-[#7c3aed]/30 transition-all duration-300 hover:shadow-lg"
+                        : "bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden hover:border-[#7c3aed]/30 transition-all duration-300 hover:shadow-lg text-gray-800 dark:text-white"
                     } p-3 shadow`}
                   >
                     {msg.replyToId && (
-                      <div className="border-l-2 border-[#a65fa8] pl-2 mb-2 text-sm text-gray-600 dark:text-gray-400">
+                      <div className="border-l-2 border-[#7c3aed] pl-2 mb-2 text-sm text-gray-600 dark:text-gray-400">
                         {messages.find((m) => m.id === msg.replyToId)?.userName}
                         :{" "}
                         {messages.find((m) => m.id === msg.replyToId)?.type ===
@@ -612,7 +612,7 @@ export default function Chat() {
                     )}
                     {msg.userId !== userId && (
                       <div className="flex items-center gap-2 mb-1">
-                        <div className="text-xs font-semibold text-[#a65fa8]">
+                        <div className="text-xs font-semibold text-[#7c3aed]">
                           {msg.userName}
                         </div>
                         <div
@@ -673,7 +673,7 @@ export default function Chat() {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="bg-white/80 dark:bg-[#18191d]/80 backdrop-blur-sm shadow-md border-t border-gray-200 dark:border-gray-700 p-4 mx-auto w-full max-w-[769px]">
+          <div className="bg-white/80 dark:bg-[#131318]/80 backdrop-blur-sm shadow-md border-t border-gray-200 dark:border-gray-700 p-4 mx-auto w-full max-w-[769px]">
             {replyingTo && (
               <div className="relative p-2 mb-2 bg-gray-100 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
                 <div className="text-xs text-gray-600 dark:text-gray-300 font-semibold mb-1">
@@ -711,7 +711,7 @@ export default function Chat() {
             )}
 
             {showAIPromptSelection && (
-              <div className="absolute bottom-16 left-0 right-0 mx-auto w-full max-w-[769px] bg-white/80 dark:bg-[#18191d]/80 backdrop-blur-sm shadow-lg rounded-lg p-4 mb-2 border border-gray-200 dark:border-gray-700">
+              <div className="absolute bottom-16 left-0 right-0 mx-auto w-full max-w-[769px] bg-white/80 dark:bg-[#131318]/80 backdrop-blur-sm shadow-lg rounded-lg p-4 mb-2 border border-gray-200 dark:border-gray-700">
                 <h3 className="font-semibold text-lg mb-2 text-gray-900 dark:text-white">
                   AI Assistant
                 </h3>
@@ -736,7 +736,7 @@ export default function Chat() {
                   onChange={(e) => setAiPrompt(e.target.value)}
                   placeholder="Enter custom prompt or select a tag..."
                   rows="3"
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-[#a65fa8] focus:border-[#a65fa8] text-gray-900 dark:text-white mb-3"
+                  className="w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-[#7c3aed] focus:border-[#7c3aed] text-gray-900 dark:text-white mb-3"
                 ></textarea>
                 <div className="flex justify-end gap-2">
                   <button
@@ -745,7 +745,7 @@ export default function Chat() {
                       setShowAIPromptSelection(false);
                     }}
                     disabled={isAILoading || !aiPrompt.trim()}
-                    className="px-4 py-2 bg-gradient-to-r from-[#a65fa8] to-purple-600 hover:from-purple-600 hover:to-[#a65fa8] text-white rounded-lg font-medium disabled:opacity-50"
+                    className="px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-indigo-600 hover:from-indigo-600 hover:to-[#7c3aed] text-white rounded-lg font-medium disabled:opacity-50"
                   >
                     {isAILoading ? "Generating..." : "Generate"}
                   </button>
@@ -791,11 +791,11 @@ export default function Chat() {
                 }}
                 onKeyPress={(e) => e.key === "Enter" && sendMessage()}
                 placeholder="Type a message..."
-                className="my-2 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-[#a65fa8] focus:border-[#a65fa8] text-gray-900 dark:text-white"
+                className="my-2 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-[#7c3aed] focus:border-[#7c3aed] text-gray-900 dark:text-white"
               />
               <button
                 onClick={sendMessage}
-                className="text-white bg-gradient-to-r from-[#a65fa8] to-purple-600 hover:from-purple-600 hover:to-[#a65fa8] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#a65fa8] transition-colors p-2 rounded-full w-10 h-10 flex items-center justify-center"
+                className="text-white bg-gradient-to-r from-[#7c3aed] to-indigo-600 hover:from-indigo-600 hover:to-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#7c3aed] transition-colors p-2 rounded-full w-10 h-10 flex items-center justify-center"
               >
                 ➤
               </button>

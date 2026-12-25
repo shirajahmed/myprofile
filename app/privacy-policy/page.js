@@ -1,3 +1,6 @@
+import SiteHeader from "../components/SiteHeader";
+import Link from "next/link";
+
 export const metadata = {
   title: "Privacy Policy - Shiraj Ahmed's Portfolio & Tools",
   description: "Read the Privacy Policy for Shiraj Ahmed's portfolio website and online developer tools. Understand how your data is collected, used, and protected.",
@@ -46,87 +49,98 @@ const jsonLdData = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-[#0f1011] text-gray-300">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
-      />
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <div className="bg-[#18191d] rounded-2xl p-8 shadow-lg border border-gray-700">
-          <h1 className="text-4xl font-bold text-white mb-2">
-            Privacy <span className="text-[#a65fa8]">Policy</span>
-          </h1>
-          <p className="text-gray-400 mb-8">Last updated: {new Date().toLocaleDateString()}</p>
-
-          <div className="space-y-8">
-            <section>
-              <h2 className="text-2xl font-semibold text-[#a65fa8] mb-4">Information We Collect</h2>
-              <div className="space-y-4 text-gray-300">
-                <p><strong className="text-white">Personal Information:</strong> Name, email address, phone number when you contact us</p>
-                <p><strong className="text-white">Usage Data:</strong> IP address, browser type, device information, pages visited</p>
-                <p><strong className="text-white">Tool Data:</strong> Information processed by our online tools (not stored permanently)</p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-[#a65fa8] mb-4">How We Use Your Information</h2>
-              <ul className="text-gray-300 space-y-2 list-disc list-inside">
-                <li>Provide and maintain our website and tools</li>
-                <li>Respond to inquiries and support requests</li>
-                <li>Improve user experience and website functionality</li>
-                <li>Comply with legal obligations under Indian law</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-[#a65fa8] mb-4">Data Storage & Security</h2>
-              <div className="space-y-4 text-gray-300">
-                <p>Your data is processed and stored in accordance with Indian data protection laws including the Information Technology Act, 2000.</p>
-                <p>We implement industry-standard security measures to protect your information from unauthorized access, alteration, or disclosure.</p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-[#a65fa8] mb-4">Cookies & Analytics</h2>
-              <p className="text-gray-300">
-                We may use cookies and similar technologies to enhance your browsing experience and analyze website traffic. You can control cookie preferences through your browser settings.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-[#a65fa8] mb-4">Your Rights</h2>
-              <ul className="text-gray-300 space-y-2 list-disc list-inside">
-                <li>Access and review your personal information</li>
-                <li>Request correction of inaccurate data</li>
-                <li>Request deletion of your personal information</li>
-                <li>Withdraw consent for data processing</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-[#a65fa8] mb-4">Third-Party Services</h2>
-              <p className="text-gray-300">
-                Our website may contain links to third-party services. We are not responsible for their privacy practices. Please review their privacy policies separately.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-semibold text-[#a65fa8] mb-4">Contact Us</h2>
-              <div className="text-gray-300 space-y-2">
-                <p>For privacy-related questions or requests:</p>
-                <p>Email: <a href="mailto:shirajahmedlaskar@gmail.com" className="text-[#a65fa8] hover:text-purple-400 transition-colors">shirajahmedlaskar@gmail.com</a></p>
-                <p>Location: Assam, India</p>
-              </div>
-            </section>
+    <>
+      <SiteHeader />
+      <div className="min-h-screen pt-20 pb-12 px-4 sm:px-6">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
+        />
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7c3aed] dark:text-[#a78bfa] hover:underline"
+            >
+              ← Back to Home
+            </Link>
           </div>
+          <div className="bg-white/85 dark:bg-[#131318]/85 backdrop-blur-md rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-200/80 dark:border-gray-700/80 text-gray-700 dark:text-gray-300">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-2 tracking-tight">
+              Privacy <span className="text-[#7c3aed] dark:text-[#a78bfa]">Policy</span>
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">Last updated: {new Date().toLocaleDateString()}</p>
 
-          <div className="mt-12 pt-8 border-t border-gray-700">
-            <p className="text-xs text-gray-500 text-center">
-              © {new Date().getFullYear()} Shiraj Ahmed. All rights reserved.
-            </p>
+            <div className="space-y-8 text-sm sm:text-base leading-relaxed">
+              <section>
+                <h2 className="text-xl font-semibold text-[#7c3aed] dark:text-[#a78bfa] mb-3">Information We Collect</h2>
+                <div className="space-y-2.5">
+                  <p><strong className="text-gray-900 dark:text-white">Personal Information:</strong> Name, email address, phone number when you contact us</p>
+                  <p><strong className="text-gray-900 dark:text-white">Usage Data:</strong> IP address, browser type, device information, pages visited</p>
+                  <p><strong className="text-gray-900 dark:text-white">Tool Data:</strong> Information processed by our online tools (not stored permanently)</p>
+                </div>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-[#7c3aed] dark:text-[#a78bfa] mb-3">How We Use Your Information</h2>
+                <ul className="space-y-1.5 list-disc list-inside">
+                  <li>Provide and maintain our website and tools</li>
+                  <li>Respond to inquiries and support requests</li>
+                  <li>Improve user experience and website functionality</li>
+                  <li>Comply with legal obligations under Indian law</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-[#7c3aed] dark:text-[#a78bfa] mb-3">Data Storage &amp; Security</h2>
+                <div className="space-y-2.5">
+                  <p>Your data is processed and stored in accordance with Indian data protection laws including the Information Technology Act, 2000.</p>
+                  <p>We implement industry-standard security measures to protect your information from unauthorized access, alteration, or disclosure.</p>
+                </div>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-[#7c3aed] dark:text-[#a78bfa] mb-3">Cookies &amp; Analytics</h2>
+                <p>
+                  We may use cookies and similar technologies to enhance your browsing experience and analyze website traffic. You can control cookie preferences through your browser settings.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-[#7c3aed] dark:text-[#a78bfa] mb-3">Your Rights</h2>
+                <ul className="space-y-1.5 list-disc list-inside">
+                  <li>Access and review your personal information</li>
+                  <li>Request correction of inaccurate data</li>
+                  <li>Request deletion of your personal information</li>
+                  <li>Withdraw consent for data processing</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-[#7c3aed] dark:text-[#a78bfa] mb-3">Third-Party Services</h2>
+                <p>
+                  Our website may contain links to third-party services. We are not responsible for their privacy practices. Please review their privacy policies separately.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-[#7c3aed] dark:text-[#a78bfa] mb-3">Contact Us</h2>
+                <div className="space-y-1.5">
+                  <p>For privacy-related questions or requests:</p>
+                  <p>Email: <a href="mailto:shirajahmedlaskar@gmail.com" className="text-[#7c3aed] dark:text-[#a78bfa] hover:underline">shirajahmedlaskar@gmail.com</a></p>
+                  <p>Location: Assam, India</p>
+                </div>
+              </section>
+            </div>
+
+            <div className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700/80">
+              <p className="text-xs text-gray-500 text-center">
+                © {new Date().getFullYear()} Shiraj Ahmed. All rights reserved.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

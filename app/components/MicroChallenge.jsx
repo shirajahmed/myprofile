@@ -40,13 +40,14 @@ const MicroChallenge = () => {
   if (isLoading) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="bg-gradient-to-r from-orange-500 to-red-600 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 relative flex items-center justify-center"
-        style={{ minHeight: "180px" }} // Ensure consistent height during loading
+        transition={{ duration: 0.35 }}
+        className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 p-5 sm:p-6 rounded-xl shadow-sm flex items-center justify-center min-h-[180px]"
       >
-        <p className="text-lg font-semibold">Loading challenge...</p>
+        <p className="text-sm font-medium text-gray-500 dark:text-gray-400 animate-pulse">
+          Loading JS challenge...
+        </p>
       </motion.div>
     );
   }
@@ -54,16 +55,16 @@ const MicroChallenge = () => {
   if (error) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="bg-gradient-to-r from-orange-500 to-red-600 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 relative flex flex-col items-center justify-center"
-        style={{ minHeight: "180px" }}
+        transition={{ duration: 0.35 }}
+        className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 p-5 sm:p-6 rounded-xl shadow-sm flex flex-col items-center justify-center min-h-[180px] text-center"
       >
-        <p className="text-lg font-semibold mb-2">{error}</p>
+        <p className="text-sm font-medium text-red-500 dark:text-red-400 mb-3">{error}</p>
         <button
+          type="button"
           onClick={fetchChallenge}
-          className="px-4 py-2 bg-white text-orange-700 rounded-lg shadow-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 transition-colors duration-200 text-sm"
+          className="px-4 py-2 bg-[#7c3aed] text-white rounded-lg hover:bg-[#6d28d9] transition-colors text-sm font-medium"
         >
           Retry
         </button>
@@ -74,47 +75,59 @@ const MicroChallenge = () => {
   if (!currentChallenge) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="bg-gradient-to-r from-orange-500 to-red-600 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 relative flex items-center justify-center"
-        style={{ minHeight: "180px" }}
+        transition={{ duration: 0.35 }}
+        className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 p-5 sm:p-6 rounded-xl shadow-sm flex items-center justify-center min-h-[180px]"
       >
-        <p className="text-lg font-semibold">No challenge available.</p>
+        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
+          No challenge available.
+        </p>
       </motion.div>
     );
   }
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.5 }}
-      className="bg-gradient-to-r from-orange-500 to-red-600 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 relative"
+      transition={{ duration: 0.35 }}
+      className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 hover:border-[#7c3aed]/50 p-5 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 relative flex flex-col justify-between"
     >
-      <h3 className="text-xl font-bold mb-3">Micro Challenge 💡</h3>
-      <p className="text-lg mb-2">Daily: Solve this JS in 30 sec</p>
-      <div className="bg-gray-800 text-yellow-300 p-4 rounded-md font-mono text-base break-words">
-        <span className="text-gray-400">console.log(</span>
-        <span className="text-white">{currentChallenge.question}</span>
-        <span className="text-gray-400">);</span>
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#7c3aed]/15 text-[#7c3aed] dark:text-[#a78bfa]">
+            JS Micro Challenge
+          </span>
+          <span className="text-xs font-mono text-gray-400">30s</span>
+        </div>
+        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+          What does this log? 💡
+        </h3>
+        <div className="bg-gray-900 text-gray-100 p-3.5 rounded-lg font-mono text-sm break-words border border-gray-800">
+          <span className="text-purple-400">console</span>
+          <span className="text-gray-400">.</span>
+          <span className="text-blue-400">log</span>
+          <span className="text-gray-400">(</span>
+          <span className="text-amber-300">{currentChallenge.question}</span>
+          <span className="text-gray-400">);</span>
+        </div>
       </div>
-      <p className="mt-3 text-sm italic">
-        Think you know the answer? Test your JavaScript knowledge!
-      </p>
 
-      <div className="flex justify-between mt-4">
+      <div className="flex items-center gap-2.5 mt-4">
         <button
+          type="button"
           onClick={() => setShowAnswerModal(true)}
-          className="px-4 py-2 bg-white text-orange-700 rounded-lg shadow-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 transition-colors duration-200 text-sm"
+          className="flex-1 px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white rounded-lg shadow-sm hover:from-indigo-600 hover:to-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition-all text-sm font-semibold"
         >
           Show Answer
         </button>
         <button
+          type="button"
           onClick={handleRefresh}
-          className="px-4 py-2 bg-orange-700 text-white rounded-lg shadow-md hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 transition-colors duration-200 text-sm"
+          className="px-4 py-2 bg-gray-100 dark:bg-gray-700/70 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 transition-colors text-sm font-medium"
         >
-          Refresh
+          Next
         </button>
       </div>
 

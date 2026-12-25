@@ -32,19 +32,27 @@ const ComplimentGenerator = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.4 }}
-      className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 text-center"
+      transition={{ duration: 0.35, delay: 0.15 }}
+      className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 hover:border-[#7c3aed]/50 p-5 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
     >
-      <h3 className="text-xl font-bold mb-3">One-Click Compliment Generator ✨</h3>
-      <p className="text-lg italic mb-4">
-        {isLoading ? "Generating compliment..." : error || currentCompliment}
-      </p>
+      <div>
+        <span className="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#7c3aed]/15 text-[#7c3aed] dark:text-[#a78bfa] mb-3">
+          Morale Boost
+        </span>
+        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+          Compliment Generator ✨
+        </h3>
+        <p className="text-sm text-gray-600 dark:text-gray-300 italic mb-4 leading-relaxed">
+          {isLoading ? "Generating compliment..." : error || currentCompliment}
+        </p>
+      </div>
       <button
+        type="button"
         onClick={generateCompliment}
         disabled={isLoading}
-        className="px-6 py-3 bg-white text-blue-700 rounded-lg shadow-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full sm:w-fit px-4 py-2 bg-gray-100 dark:bg-gray-700/70 text-gray-800 dark:text-white rounded-lg hover:bg-[#7c3aed] hover:text-white border border-gray-200 dark:border-gray-600 hover:border-transparent transition-all duration-200 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
       >
         Make me smile 😊
       </button>

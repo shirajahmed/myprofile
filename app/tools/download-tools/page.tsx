@@ -1,304 +1,163 @@
+'use client';
+import { useMemo, useState } from 'react';
+import ToolPageWrapper from '../../components/ToolPageWrapper';
+import {
+  TOOL_LABEL_CLASS,
+  TOOL_INPUT_CLASS,
+  TOOL_PANEL_CLASS,
+  TOOL_ERROR_CLASS,
+  TOOL_BTN_SM_SECONDARY,
+  ToolTabs,
+  ToolButton,
+  ToolActionBar,
+  CopyButton,
+} from '../../components/ToolUI';
 
-
-"use client";
-
-import { useState, FormEvent } from "react";
-
-interface DownloadFormat {
-  downloadUrl: string;
-  filename?: string;
-  format: string;
-  type: string; // 'video', 'audio', 'image'
-  quality: string;
-  size: string;
+function extractYouTubeId(rawUrl: string): string | null {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.hostname.includes('youtu.be')) {
+      const id = parsed.pathname.slice(1).split('/')[0];
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    }
+    if (parsed.pathname.includes('/shorts/')) {
+      const id = parsed.pathname.split('/shorts/')[1].split('/')[0];
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    }
+    const v = parsed.searchParams.get('v');
+    return v && /^[a-zA-Z0-9_-]{11}$/.test(v) ? v : null;
+  } catch {
+    return null;
+  }
 }
 
-interface DownloadData {
-  thumbnail: string;
-  title: string;
-  author: string;
-  duration: string;
-  views: string;
-  platform: string;
-  formats: DownloadFormat[];
-}
+export default function DownloadTools() {
+  const [mode, setMode] = useState('thumbnail');
+  const [url, setUrl] = useState('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  const [error, setError] = useState('');
 
-export default function SocialMediaDownloader() {
-  const [url, setUrl] = useState("");
-  const [platform, setPlatform] = useState<PlatformKey>("youtube");
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [downloadData, setDownloadData] = useState<DownloadData | null>(null);
+  const ytId = useMemo(() => extractYouTubeId(url.trim()), [url]);
 
-  const platforms = {
-    youtube: { name: "YouTube", icon: "📺", placeholder: "https://youtube.com/watch?v=..." },
-    instagram: { name: "Instagram", icon: "📷", placeholder: "https://instagram.com/p/..." },
-    facebook: { name: "Facebook", icon: "👥", placeholder: "https://facebook.com/..." },
-    tiktok: { name: "TikTok", icon: "🎵", placeholder: "https://tiktok.com/@user/video/..." },
-    twitter: { name: "Twitter/X", icon: "🐦", placeholder: "https://twitter.com/user/status/..." },
-  } as const;
+  const thumbnails = useMemo(() => {
+    if (!ytId) return [];
+    return [
+      { label: 'Max Resolution (1280×720)', key: 'maxresdefault', url: `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` },
+      { label: 'Standard (640×480)', key: 'sddefault', url: `https://img.youtube.com/vi/${ytId}/sddefault.jpg` },
+      { label: 'High Quality (480×360)', key: 'hqdefault', url: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` },
+      { label: 'Medium (320×180)', key: 'mqdefault', url: `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` },
+    ];
+  }, [ytId]);
 
-  type PlatformKey = keyof typeof platforms;
-
-  const detectPlatform = (inputUrl: string): PlatformKey => {
-    if (inputUrl.includes('youtube.com') || inputUrl.includes('youtu.be')) return 'youtube';
-    if (inputUrl.includes('instagram.com')) return 'instagram';
-    if (inputUrl.includes('facebook.com') || inputUrl.includes('fb.watch')) return 'facebook';
-    if (inputUrl.includes('tiktok.com')) return 'tiktok';
-    if (inputUrl.includes('twitter.com') || inputUrl.includes('x.com')) return 'twitter';
-    return 'youtube'; // Default platform
-  };
-
-  const handleUrlChange = (inputUrl: string) => {
-    setUrl(inputUrl);
-    if (inputUrl) {
-      const detectedPlatform = detectPlatform(inputUrl);
-      setPlatform(detectedPlatform);
-    }
-  };
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!url.trim()) {
-      setError("Please enter a valid URL");
-      return;
-    }
-
-    setIsLoading(true);
-    setError("");
-    setDownloadData(null);
-
+  const parsedInfo = useMemo(() => {
     try {
-      const response = await fetch('/api/download', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ url, platform }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to process URL');
-      }
-
-      const data = await response.json();
-      setDownloadData(data);
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error ? err.message : "Failed to process the URL. Please try again."
-      );
-    } finally {
-      setIsLoading(false);
+      const u = new URL(url.trim());
+      return {
+        protocol: u.protocol,
+        hostname: u.hostname,
+        pathname: u.pathname,
+        query: u.search || '(none)',
+        videoId: ytId || '(not detected)',
+      };
+    } catch {
+      return null;
     }
-  };
-
-  const handleDownload = async (format: DownloadFormat) => {
-    try {
-      // Create a temporary link to trigger download
-      const link = document.createElement('a');
-      link.href = format.downloadUrl;
-      link.download = format.filename || `download.${format.format.toLowerCase()}`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    } catch (error) {
-      console.error('Download failed:', error);
-      alert('Download failed. Please try again.');
-    }
-  };
+  }, [url, ytId]);
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-gray-700">
-        <h1 className="text-3xl font-bold text-white mb-8 text-center">
-          📥 Social Media Downloader
-        </h1>
+    <ToolPageWrapper
+      title="📥 Media & YouTube Thumbnail Extractor"
+      description="Instantly extract high-res YouTube thumbnails and inspect media URL metadata client-side"
+    >
+      <div className="space-y-5">
+        <ToolTabs
+          items={[
+            { id: 'thumbnail', label: 'YouTube Thumbnails' },
+            { id: 'inspect', label: 'URL Inspector' },
+          ]}
+          active={mode}
+          onChange={(val: string) => setMode(val)}
+        />
 
-        {/* Platform Selection */}
-        <div className="mb-6">
-          <label className="block text-white font-medium mb-3">Select Platform:</label>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-            {Object.entries(platforms).map(([key, platformData]) => (
-              <button
-                key={key}
-                onClick={() => setPlatform(key as PlatformKey)}
-                className={`flex items-center justify-center gap-2 p-3 rounded-lg font-medium transition-all ${
-                  platform === key
-                    ? 'bg-blue-500 text-white'
-                    : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                }`}
-              >
-                <span className="text-xl">{platformData.icon}</span>
-                <span className="text-sm">{platformData.name}</span>
-              </button>
-            ))}
-          </div>
+        <div className={TOOL_PANEL_CLASS}>
+          <label className={TOOL_LABEL_CLASS}>Video / Media URL</label>
+          <input
+            type="url"
+            value={url}
+            onChange={(e) => {
+              setUrl(e.target.value);
+              setError('');
+            }}
+            placeholder="https://www.youtube.com/watch?v=..."
+            className={TOOL_INPUT_CLASS}
+          />
         </div>
 
-        {/* URL Input */}
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label className="block text-white font-medium mb-3">
-              {platforms[platform].name} URL:
-            </label>
-            <input
-              type="url"
-              value={url}
-              onChange={(e) => handleUrlChange(e.target.value)}
-              placeholder={platforms[platform].placeholder}
-              className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              required
-            />
-          </div>
+        {error && <div className={TOOL_ERROR_CLASS}>{error}</div>}
 
-          {error && (
-            <div className="p-4 bg-red-500/20 border border-red-500 rounded-lg text-red-300">
-              {error}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={isLoading || !url.trim()}
-            className="w-full py-4 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 disabled:from-gray-600 disabled:to-gray-700 disabled:cursor-not-allowed rounded-lg transition-all duration-300 font-semibold text-white text-lg"
-          >
-            {isLoading ? (
-              <div className="flex items-center justify-center">
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                Processing...
+        {mode === 'thumbnail' && (
+          <>
+            {!ytId ? (
+              <div className={TOOL_PANEL_CLASS}>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Paste a valid YouTube link (`youtube.com/watch?v=...`, `youtu.be/...`, or `youtube.com/shorts/...`) to extract all thumbnail resolutions instantly.
+                </p>
               </div>
             ) : (
-              `Get Download Options`
-            )}
-          </button>
-        </form>
-
-        {/* Download Results */}
-        {downloadData && (
-          <div className="mt-8 space-y-6">
-            {/* Media Info */}
-            <div className="bg-gray-700/50 rounded-xl p-6">
-              <div className="flex gap-4">
-                <img
-                  src={downloadData.thumbnail}
-                  alt="Thumbnail"
-                  className="w-32 h-24 object-cover rounded-lg"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = 'https://via.placeholder.com/128x96?text=No+Image';
-                  }}
-                />
-                <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-white mb-2">
-                    {downloadData.title}
-                  </h3>
-                  <div className="text-gray-300 text-sm space-y-1">
-                    <p>👤 {downloadData.author}</p>
-                    <p>⏱️ {downloadData.duration}</p>
-                    <p>👁️ {downloadData.views}</p>
-                    <p>📱 {platforms[downloadData.platform as PlatformKey].name}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Download Options */}
-            <div className="bg-gray-700/50 rounded-xl p-6">
-              <h4 className="text-lg font-semibold text-white mb-4">Download Options:</h4>
-              <div className="space-y-3">
-                {downloadData.formats.map((format, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between p-4 bg-gray-700 rounded-lg"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl">
-                        {format.type === 'video' ? '🎥' : format.type === 'audio' ? '🎵' : '🖼️'}
-                      </span>
-                      <div>
-                        <div className="text-white font-medium">
-                          {format.quality} - {format.format}
-                        </div>
-                        <div className="text-gray-400 text-sm">
-                          Size: {format.size}
-                        </div>
-                      </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {thumbnails.map((thumb) => (
+                  <div key={thumb.key} className={`${TOOL_PANEL_CLASS} space-y-3`}>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-gray-900 dark:text-white">{thumb.label}</span>
+                      <a
+                        href={thumb.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={TOOL_BTN_SM_SECONDARY}
+                      >
+                        Open ↗
+                      </a>
                     </div>
-                    <button
-                      onClick={() => handleDownload(format)}
-                      className="px-4 py-2 bg-green-500 hover:bg-green-600 rounded-lg text-white font-medium transition-colors"
-                    >
-                      Download
-                    </button>
+                    <img
+                      src={thumb.url}
+                      alt={thumb.label}
+                      className="w-full h-44 object-cover rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-900"
+                    />
+                    <div className="flex items-center justify-between gap-2">
+                      <code className="text-[11px] font-mono text-gray-500 truncate">{thumb.url}</code>
+                      <CopyButton text={thumb.url} size="sm" />
+                    </div>
                   </div>
                 ))}
               </div>
-            </div>
+            )}
+          </>
+        )}
+
+        {mode === 'inspect' && parsedInfo && (
+          <div className="space-y-2.5">
+            {Object.entries(parsedInfo).map(([k, v]) => (
+              <div key={k} className={`${TOOL_PANEL_CLASS} !p-3.5 flex items-center justify-between gap-3`}>
+                <span className="text-sm font-medium text-gray-600 dark:text-gray-300 capitalize">{k}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <code className="text-xs sm:text-sm font-mono text-gray-900 dark:text-white truncate">{v}</code>
+                  <CopyButton text={String(v)} size="sm" />
+                </div>
+              </div>
+            ))}
           </div>
         )}
 
-        {/* Supported Features */}
-        <div className="mt-8 p-6 bg-gray-700/30 rounded-xl">
-          <h3 className="text-white font-semibold mb-4">✨ Supported Features:</h3>
-          <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-300">
-            <div>
-              <h4 className="font-medium text-white mb-2">YouTube:</h4>
-              <ul className="space-y-1">
-                <li>• Videos (up to 4K)</li>
-                <li>• Audio extraction (MP3)</li>
-                <li>• Shorts support</li>
-                <li>• Thumbnails</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-medium text-white mb-2">Instagram:</h4>
-              <ul className="space-y-1">
-                <li>• Posts & Reels</li>
-                <li>• Stories (24h)</li>
-                <li>• IGTV videos</li>
-                <li>• Photo carousels</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-medium text-white mb-2">Facebook:</h4>
-              <ul className="space-y-1">
-                <li>• Public videos</li>
-                <li>• Reels</li>
-                <li>• Watch videos</li>
-                <li>• Stories</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-medium text-white mb-2">TikTok & Twitter:</h4>
-              <ul className="space-y-1">
-                <li>• No watermark option</li>
-                <li>• Original quality</li>
-                <li>• Audio extraction</li>
-                <li>• Fast processing</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <ToolActionBar>
+          <CopyButton text={url} label="Copy URL" />
+          <ToolButton variant="secondary" onClick={() => setUrl('')} disabled={!url}>
+            Clear
+          </ToolButton>
+        </ToolActionBar>
 
-        {/* Implementation Note */}
-        <div className="mt-6 p-4 bg-blue-500/20 border border-blue-500 rounded-lg">
-          <h4 className="text-blue-300 font-semibold mb-2">🔧 Implementation Note:</h4>
-          <p className="text-blue-200 text-sm">
-            This is a demo version. For production use, you would need to integrate with actual download services like yt-dlp, 
-            and handle platform-specific APIs with proper authentication and rate limiting.
-          </p>
-        </div>
-
-        {/* Disclaimer */}
-        <div className="mt-4 p-4 bg-yellow-500/20 border border-yellow-500 rounded-lg">
-          <h4 className="text-yellow-300 font-semibold mb-2">⚠️ Important Notice:</h4>
-          <p className="text-yellow-200 text-sm">
-            This tool is for personal use only. Please respect copyright laws and platform terms of service. 
-            Only download content you have permission to use or that is in the public domain.
-          </p>
-        </div>
+        <p className="text-xs text-gray-400">
+          For personal &amp; reference use only. Respect copyright and platform terms of service.
+        </p>
       </div>
-    </div>
+    </ToolPageWrapper>
   );
 }

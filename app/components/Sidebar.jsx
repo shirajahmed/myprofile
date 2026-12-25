@@ -54,29 +54,29 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
   ];
 
   return (
-    <div className="h-full bg-white/80 dark:bg-[#18191d]/80 backdrop-blur-sm shadow-md rounded-2xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 flex flex-col">
+    <div className="h-full bg-white/85 dark:bg-[#131318]/85 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-gray-200/80 dark:border-gray-700/80 flex flex-col">
       {/* Profile Section */}
       <div className="text-center mb-6">
         <div className="relative mb-4 w-fit mx-auto">
           <Image
             src="/shirajahmed.png"
             alt="Shiraj Ahmed - Web Developer"
-            className="mx-auto rounded-2xl border-2 border-[#a65fa8]/30 shadow-lg"
+            className="mx-auto rounded-2xl border-2 border-[#7c3aed]/30 shadow-lg"
             height={120}
             width={120}
             quality={90}
             priority
           />
-          <div className="absolute bottom-0 right-0 w-6 h-6 bg-[#a65fa8] rounded-full border-2 border-white dark:border-[#18191d]"></div>
+          <div className="absolute bottom-0 right-0 w-6 h-6 bg-[#7c3aed] rounded-full border-2 border-white dark:border-[#131318]"></div>
         </div>
 
         <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-          <span className="text-[#a65fa8]">Shiraj</span> Ahmed Laskar
+          <span className="text-[#7c3aed]">Shiraj</span> Ahmed Laskar
         </h3>
 
-        <div className="inline-flex items-center px-3 py-1.5 bg-gray-200 dark:bg-[#a65fa8]/20 border border-gray-300 dark:border-[#a65fa8]/30 rounded-full">
-          <div className="w-2 h-2 bg-gray-500 dark:bg-[#a65fa8] rounded-full mr-2"></div>
-          <span className="text-gray-700 dark:text-[#a65fa8] text-xs sm:text-sm font-medium">
+        <div className="inline-flex items-center px-3 py-1.5 bg-gray-200 dark:bg-[#7c3aed]/20 border border-gray-300 dark:border-[#7c3aed]/30 rounded-full">
+          <div className="w-2 h-2 bg-gray-500 dark:bg-[#7c3aed] rounded-full mr-2"></div>
+          <span className="text-gray-700 dark:text-[#7c3aed] text-xs sm:text-sm font-medium">
             Full-Stack, Shopify &amp; AI Dev
           </span>
         </div>
@@ -86,7 +86,7 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
       <div className="space-y-3 mb-6">
         <button
           onClick={() => setShowContactForm(true)}
-          className="w-full py-3 px-4 bg-gradient-to-r from-[#a65fa8] to-purple-600 rounded-lg text-white font-semibold shadow-md hover:from-purple-600 hover:to-[#a65fa8] transition-all duration-300 transform hover:scale-105"
+          className="w-full py-3 px-4 bg-gradient-to-r from-[#7c3aed] to-indigo-600 rounded-lg text-white font-semibold shadow-md hover:from-indigo-600 hover:to-[#7c3aed] transition-all duration-300 transform hover:scale-105"
         >
           Hire Me / Get a Quote
         </button>
@@ -130,7 +130,7 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
               {contact.href ? (
                 <a
                   href={contact.href}
-                  className="block text-[#a65fa8] flex-shrink-0" // Changed to block to make icon clickable area larger
+                  className="block text-[#7c3aed] flex-shrink-0" // Changed to block to make icon clickable area larger
                   title={contact.text} // Tooltip from title
                 >
                   <contact.icon size={20} />{" "}
@@ -138,7 +138,7 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
                 </a>
               ) : (
                 <contact.icon
-                  className="text-[#a65fa8] flex-shrink-0"
+                  className="text-[#7c3aed] flex-shrink-0"
                   size={20} // Increased icon size
                   title={contact.text} // Tooltip from title
                 />
@@ -164,7 +164,7 @@ export default function Sidebar({ setShowTools, setShowContactForm }) {
           <br />
           <Link
             href="/privacy-policy"
-            className="text-[#a65fa8] hover:text-purple-400 transition-colors underline"
+            className="text-[#7c3aed] hover:text-purple-400 transition-colors underline"
           >
             Privacy Policy
           </Link>

@@ -4,32 +4,42 @@ export async function POST(request) {
   try {
     const { url, platform } = await request.json();
 
-    if (!url) {
-      return NextResponse.json({ error: "URL is required" }, { status: 400 });
+    if (!url || typeof url !== 'string' || url.length > 2048) {
+      return NextResponse.json({ error: "Valid URL is required" }, { status: 400 });
+    }
+
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(url);
+      if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+        return NextResponse.json({ error: "Only HTTP/HTTPS URLs are allowed" }, { status: 400 });
+      }
+    } catch {
+      return NextResponse.json({ error: "Invalid URL format" }, { status: 400 });
     }
 
     // Detect platform if not provided
-    const detectedPlatform = platform || detectPlatform(url);
+    const detectedPlatform = platform || detectPlatform(parsedUrl.href);
     
     switch (detectedPlatform) {
       case 'youtube':
-        return await handleYouTube(url);
+        return await handleYouTube(parsedUrl.href);
       case 'instagram':
-        return await handleInstagram(url);
+        return await handleInstagram(parsedUrl.href);
       case 'facebook':
-        return await handleFacebook(url);
+        return await handleFacebook(parsedUrl.href);
       case 'tiktok':
-        return await handleTikTok(url);
+        return await handleTikTok(parsedUrl.href);
       case 'twitter':
-        return await handleTwitter(url);
+        return await handleTwitter(parsedUrl.href);
       default:
         return NextResponse.json({ error: "Unsupported platform" }, { status: 400 });
     }
   } catch (error) {
     console.error('Download API Error:', error);
     return NextResponse.json(
-      { error: "Failed to process request", details: error.message },
-      { status: 500 }
+      { error: "Failed to process request" },
+      { status: 400 }
     );
   }
 }

@@ -1,22 +1,22 @@
 import { NextResponse } from 'next/server';
 
+const sanitizeToken = (val, fallback = "item") => {
+  const cleaned = String(val || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+  return cleaned || fallback;
+};
+
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const platform = searchParams.get('platform') || 'youtube';
-    const id = searchParams.get('id');
-    const quality = searchParams.get('quality');
+    const platform = sanitizeToken(searchParams.get('platform'), 'youtube');
+    const rawId = searchParams.get('id');
+    const id = sanitizeToken(rawId, '');
+    const quality = sanitizeToken(searchParams.get('quality'), '720');
 
     if (!id) {
-      return NextResponse.json({ error: "Video ID is required" }, { status: 400 });
+      return NextResponse.json({ error: "Valid video ID is required" }, { status: 400 });
     }
 
-    // In a real implementation, you would:
-    // 1. Use yt-dlp, youtube-dl, or similar tools
-    // 2. Stream the actual video/audio data
-    // 3. Handle different platforms with their respective APIs
-    
-    // For demo purposes, we'll return a mock response
     const mockFileContent = generateMockFile(platform, quality);
     
     const headers = new Headers();
@@ -29,7 +29,7 @@ export async function GET(request) {
   } catch (error) {
     console.error('Stream API Error:', error);
     return NextResponse.json(
-      { error: "Failed to stream content", details: error.message },
+      { error: "Failed to stream content" },
       { status: 500 }
     );
   }
@@ -98,9 +98,9 @@ export async function POST(request) {
       note: "In production, this would use yt-dlp or similar tools"
     });
     
-  } catch (error) {
+  } catch {
     return NextResponse.json(
-      { error: "Download failed", details: error.message },
+      { error: "Download failed" },
       { status: 500 }
     );
   }

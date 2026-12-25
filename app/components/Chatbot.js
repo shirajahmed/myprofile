@@ -234,29 +234,42 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm p-6 h-full flex flex-col rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm dark:shadow-lg">
+    <div className="bg-white/95 dark:bg-[#131318]/95 backdrop-blur-md p-4 sm:p-5 h-full flex flex-col">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <div className="flex items-center gap-3">
-          <FaRobot className="text-2xl text-blue-500" />
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">AI Assistant</h2>
+      <div className="flex justify-between items-center pb-3 mb-4 border-b border-gray-200/80 dark:border-gray-800">
+        <div className="flex items-center gap-2.5">
+          <div className="p-2 rounded-xl bg-[#7c3aed]/15 text-[#7c3aed] dark:text-[#a78bfa]">
+            <FaRobot className="text-lg" />
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-gray-900 dark:text-white leading-tight">
+              Shiraj AI Assistant
+            </h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              Voice &amp; text portfolio assistant
+            </p>
+          </div>
         </div>
         <div className="flex gap-2">
           <button
+            type="button"
             onClick={toggleSpeech}
-            className={`p-2 rounded-lg transition-all ${
+            className={`p-2 rounded-xl border transition-all text-sm ${
               isSpeechEnabled
-                ? "bg-green-100 text-green-600 hover:bg-green-200"
-                : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                ? "bg-[#7c3aed]/15 text-[#7c3aed] dark:text-[#a78bfa] border-[#7c3aed]/40"
+                : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-[#7c3aed]/50"
             }`}
             title={isSpeechEnabled ? "Disable voice output" : "Enable voice output"}
+            aria-label={isSpeechEnabled ? "Disable voice output" : "Enable voice output"}
           >
             {isSpeechEnabled ? <FaVolumeUp /> : <FaVolumeMute />}
           </button>
           <button
+            type="button"
             onClick={clearChat}
-            className="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-all"
+            className="p-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-500/40 transition-all text-sm"
             title="Clear chat"
+            aria-label="Clear chat"
           >
             🗑️
           </button>
@@ -264,15 +277,15 @@ export default function Chatbot() {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto mb-4 space-y-4 p-4 bg-gray-50/50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-700">
+      <div className="flex-1 overflow-y-auto mb-4 space-y-3.5 p-4 bg-gray-50/80 dark:bg-gray-900/50 rounded-xl border border-gray-200/80 dark:border-gray-800">
         {isKnowledgeBaseLoading && (
-          <div className="flex justify-center items-center h-full text-gray-500">
+          <div className="flex justify-center items-center h-full text-sm text-gray-500 dark:text-gray-400 animate-pulse">
             <p>Loading knowledge base...</p>
           </div>
         )}
 
         {knowledgeBaseError && (
-          <div className="flex justify-center items-center p-2 bg-red-100 text-red-600 rounded-lg">
+          <div className="flex justify-center items-center p-2.5 bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-300 rounded-xl text-xs">
             <p>{knowledgeBaseError}</p>
           </div>
         )}
@@ -285,18 +298,24 @@ export default function Chatbot() {
             } animate-fadeIn`}
           >
             <div
-              className={`max-w-xs md:max-w-md px-4 py-3 rounded-2xl ${
+              className={`max-w-[85%] sm:max-w-md px-4 py-3 rounded-2xl ${
                 message.sender === "user"
-                  ? "bg-blue-500 text-white shadow-sm"
-                  : "bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 shadow-sm border border-gray-200 dark:border-gray-600"
+                  ? "bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white shadow-sm"
+                  : "bg-white dark:bg-gray-800/90 text-gray-800 dark:text-gray-100 shadow-sm border border-gray-200/80 dark:border-gray-700/80"
               }`}
             >
-              <div className="flex items-start gap-2">
-                {message.sender === "bot" && <FaRobot className="text-blue-500 mt-1 flex-shrink-0" />}
-                {message.sender === "user" && <FaUser className="text-blue-200 mt-1 flex-shrink-0" />}
-                <div className="flex-1">
-                  <p className="text-sm whitespace-pre-line">{message.text}</p>
-                  <p className="text-xs opacity-70 mt-2">{message.timestamp}</p>
+              <div className="flex items-start gap-2.5">
+                {message.sender === "bot" && (
+                  <FaRobot className="text-[#7c3aed] dark:text-[#a78bfa] mt-0.5 flex-shrink-0" />
+                )}
+                {message.sender === "user" && (
+                  <FaUser className="text-purple-200 mt-0.5 flex-shrink-0 text-xs" />
+                )}
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm whitespace-pre-line leading-relaxed">{message.text}</p>
+                  <p className={`text-[11px] mt-1.5 ${message.sender === "user" ? "text-purple-100/80" : "text-gray-400 dark:text-gray-500"}`}>
+                    {message.timestamp}
+                  </p>
                 </div>
               </div>
             </div>
@@ -305,13 +324,13 @@ export default function Chatbot() {
 
         {isLoading && (
           <div className="flex justify-start animate-fadeIn">
-            <div className="bg-white text-gray-800 px-4 py-3 rounded-2xl shadow-sm border border-gray-200">
-              <div className="flex items-center gap-2">
-                <FaRobot className="text-blue-500" />
+            <div className="bg-white dark:bg-gray-800/90 text-gray-800 dark:text-gray-100 px-4 py-3 rounded-2xl shadow-sm border border-gray-200/80 dark:border-gray-700/80">
+              <div className="flex items-center gap-2.5">
+                <FaRobot className="text-[#7c3aed] dark:text-[#a78bfa]" />
                 <div className="flex items-center space-x-1">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
-                  <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
-                  <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
+                  <div className="w-2 h-2 bg-[#7c3aed] rounded-full animate-bounce"></div>
+                  <div className="w-2 h-2 bg-[#7c3aed] rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
+                  <div className="w-2 h-2 bg-[#7c3aed] rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
                 </div>
               </div>
             </div>
@@ -322,7 +341,7 @@ export default function Chatbot() {
       </div>
 
       {/* Input */}
-      <div className="flex gap-3">
+      <div className="flex gap-2.5">
         <div className="flex-1 relative">
           <input
             ref={inputRef}
@@ -331,39 +350,43 @@ export default function Chatbot() {
             onChange={(e) => setInputText(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="Type your message or use voice..."
-            className="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-xl text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#7c3aed] focus:border-transparent"
             disabled={isLoading || isKnowledgeBaseLoading}
           />
         </div>
 
         {speechSupported && (
           <button
+            type="button"
             onClick={toggleListening}
             disabled={isLoading || isKnowledgeBaseLoading}
-            className={`p-3 rounded-xl transition-all ${
+            className={`p-3 rounded-xl border transition-all ${
               isListening
-                ? "bg-red-500 text-white animate-pulse"
-                : "bg-gray-200 text-gray-600 hover:bg-gray-300"
+                ? "bg-red-500 text-white border-red-500 animate-pulse"
+                : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-[#7c3aed]/50 hover:text-[#7c3aed]"
             } disabled:opacity-50`}
             title={isListening ? "Stop listening" : "Start voice input"}
+            aria-label={isListening ? "Stop listening" : "Start voice input"}
           >
             {isListening ? <FaMicrophoneSlash /> : <FaMicrophone />}
           </button>
         )}
 
         <button
+          type="button"
           onClick={() => sendMessage()}
           disabled={!inputText.trim() || isLoading || isKnowledgeBaseLoading}
-          className="p-3 bg-blue-500 text-white rounded-xl hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          className="px-4 py-2.5 bg-gradient-to-r from-[#7c3aed] to-indigo-600 hover:from-indigo-600 hover:to-[#7c3aed] text-white rounded-xl shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all"
           title="Send message"
+          aria-label="Send message"
         >
           <FaPaperPlane />
         </button>
       </div>
 
       {/* Status */}
-      <div className="mt-4 text-center">
-        <p className="text-gray-500 dark:text-gray-400 text-sm">
+      <div className="mt-3 text-center">
+        <p className="text-gray-500 dark:text-gray-400 text-xs">
           {isListening
             ? "🎤 Listening... Speak now!"
             : !speechSupported

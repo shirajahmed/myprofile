@@ -1,97 +1,74 @@
-
-
 'use client';
-import { useState } from 'react';
-import ToolPageWrapper from '../../../components/ToolPageWrapper';
+import { CodeFormatterTool } from '../../../components/ToolUI';
+
+const SAMPLE_HTML = `<div class="card"><img src="https://via.placeholder.com/120" alt="Demo" /><div class="body"><h2>Hello World</h2><p>Production-grade <strong>HTML formatter</strong> with void tag awareness.</p><br><button>Click Me</button></div></div>`;
+
+const VOID_TAGS = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+  'link', 'meta', 'param', 'source', 'track', 'wbr',
+]);
+
+const formatHTML = (html, indentStr = '  ') => {
+  const tokens = html.replace(/>\s+</g, '><').match(/(<!--[\s\S]*?-->|<[^>]+>|[^<]+)/g) || [];
+  let indent = 0;
+  const lines = [];
+
+  for (const raw of tokens) {
+    const token = raw.trim();
+    if (!token) continue;
+
+    if (token.startsWith('<!--')) {
+      lines.push(indentStr.repeat(indent) + token);
+      continue;
+    }
+
+    if (token.startsWith('</')) {
+      indent = Math.max(0, indent - 1);
+      lines.push(indentStr.repeat(indent) + token);
+      continue;
+    }
+
+    if (token.startsWith('<')) {
+      const match = token.match(/^<\s*([a-zA-Z0-9-]+)/);
+      const tag = match ? match[1].toLowerCase() : '';
+      const isSelfClosing = token.endsWith('/>') || VOID_TAGS.has(tag) || token.startsWith('<!');
+      lines.push(indentStr.repeat(indent) + token);
+      if (!isSelfClosing) indent++;
+      continue;
+    }
+
+    lines.push(indentStr.repeat(indent) + token);
+  }
+
+  return lines.join('\n');
+};
+
+const minifyHTML = (html) =>
+  html
+    .replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/>\s+</g, '><')
+    .trim();
 
 export default function HTMLFormatter() {
-  const [input, setInput] = useState('');
-  const [output, setOutput] = useState('');
-  const [mode, setMode] = useState('format');
-
-  const formatHTML = (html) => {
-    let formatted = html;
-    let indent = 0;
-    const tab = '  ';
-    
-    formatted = formatted.replace(/></g, '>\n<');
-    
-    const lines = formatted.split('\n');
-    const result = [];
-    
-    lines.forEach(line => {
-      const trimmed = line.trim();
-      if (!trimmed) return;
-      
-      if (trimmed.startsWith('</')) {
-        indent = Math.max(0, indent - 1);
-      }
-      
-      result.push(tab.repeat(indent) + trimmed);
-      
-      if (trimmed.startsWith('<') && !trimmed.startsWith('</') && !trimmed.endsWith('/>')) {
-        const tagName = trimmed.match(/<(\w+)/);
-        if (tagName && !['br', 'hr', 'img', 'input', 'meta', 'link'].includes(tagName[1])) {
-          indent++;
-        }
-      }
-    });
-    
-    return result.join('\n');
-  };
-
-  const minifyHTML = (html) => {
-    return html
-      .replace(/\s+/g, ' ')
-      .replace(/>\s+</g, '><')
-      .trim();
-  };
-
-  const handleProcess = () => {
-    if (!input.trim()) return;
-    const result = mode === 'format' ? formatHTML(input) : minifyHTML(input);
-    setOutput(result);
-  };
-
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(output);
-  };
-
   return (
-    <ToolPageWrapper title="📄 HTML Formatter & Minifier" description="Format or minify your HTML code">
-      <div className="space-y-4">
-        <div className="flex gap-2">
-          {['format', 'minify'].map((m) => (
-            <button key={m} onClick={() => setMode(m)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors capitalize ${mode === m ? 'bg-[#a65fa8] text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}>
-              {m}
-            </button>
-          ))}
-        </div>
-        <div className="grid md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Input HTML:</label>
-            <textarea value={input} onChange={(e) => setInput(e.target.value)}
-              className="w-full h-64 p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg font-mono text-sm text-gray-800 dark:text-white resize-none focus:ring-2 focus:ring-[#a65fa8] focus:outline-none"
-              placeholder="Paste your HTML code here..." />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Output:</label>
-            <textarea value={output} readOnly
-              className="w-full h-64 p-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg font-mono text-sm text-gray-800 dark:text-white resize-none"
-              placeholder="Processed HTML will appear here..." />
-          </div>
-        </div>
-        <div className="flex gap-3">
-          <button onClick={handleProcess} className="px-5 py-2 bg-[#a65fa8] hover:bg-purple-700 text-white rounded-lg text-sm font-medium transition-colors">
-            {mode === 'format' ? 'Format HTML' : 'Minify HTML'}
-          </button>
-          <button onClick={copyToClipboard} disabled={!output}
-            className="px-5 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50">
-            Copy Output
-          </button>
-        </div>
-      </div>
-    </ToolPageWrapper>
+    <CodeFormatterTool
+      title="📄 HTML Formatter & Minifier"
+      description="Format or minify HTML with void-tag handling, sandboxed live preview, and file export"
+      languageLabel="HTML"
+      fileExtension="html"
+      mimeType="text/html;charset=utf-8"
+      defaultMode="format"
+      sampleCode={SAMPLE_HTML}
+      enablePreview
+      modes={[
+        { id: 'format', label: 'Format', actionLabel: 'Format HTML' },
+        { id: 'minify', label: 'Minify', actionLabel: 'Minify HTML' },
+      ]}
+      onProcess={(input, mode, indentStr) =>
+        mode === 'format' ? formatHTML(input, indentStr) : minifyHTML(input)
+      }
+      placeholder="Paste your HTML code here..."
+    />
   );
 }

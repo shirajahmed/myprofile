@@ -26,7 +26,7 @@ export default function LiveClock() {
   }, []);
 
   return (
-    <span className="font-semibold text-[#a65fa8] dark:text-[#c77dc9]">
+    <span className="font-semibold text-[#7c3aed] dark:text-[#a78bfa]">
       {currentDateTime || "Loading..."}
     </span>
   );

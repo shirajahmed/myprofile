@@ -5,6 +5,9 @@ const nextConfig = {
   // Performance optimizations
   compress: true,
   poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: ["react-icons", "framer-motion"],
+  },
 
   // Image optimization
   images: {
@@ -37,6 +40,14 @@ const nextConfig = {
             key: "Referrer-Policy",
             value: "origin-when-cross-origin",
           },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(self), geolocation=(self)",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
         ],
       },
     ];
@@ -63,12 +74,8 @@ const nextConfig = {
     ];
   },
 
-  // Environment variables
+  // Public client-safe environment variables only (never expose server API keys here)
   env: {
-    GOOGLE_SHEETS_API_KEY: process.env.GOOGLE_SHEETS_API_KEY,
-    GOOGLE_SHEET_ID: process.env.GOOGLE_SHEET_ID,
-    AI_CHAT_GOOGLE_SHEETS_API_KEY: process.env.GOOGLE_SHEETS_API_KEY,
-    AI_CHAT_GOOGLE_SHEET_ID: process.env.GOOGLE_SHEET_ID,
     NEXT_PUBLIC_WS_PORT: process.env.NEXT_PUBLIC_WS_PORT || '3001',
   },
 };

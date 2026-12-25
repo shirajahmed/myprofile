@@ -10,8 +10,8 @@ export const NavItem = ({ value, label, handlerFilterCategory, active }) => {
         onClick={() => handlerFilterCategory(value)}
         className={`px-3.5 py-1.5 rounded-full text-sm font-medium capitalize transition-all duration-200 border ${
           isActive
-            ? "bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white border-transparent shadow-md"
-            : "bg-gray-100 dark:bg-gray-800/70 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-[#a65fa8]/50 hover:text-[#a65fa8]"
+            ? "bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white border-transparent shadow-md"
+            : "bg-gray-100 dark:bg-gray-800/70 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-[#7c3aed]/50 hover:text-[#7c3aed]"
         }`}
       >
         {label || value}

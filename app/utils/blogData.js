@@ -1,4 +1,6 @@
-export const blogPosts = [
+import { toolSeoEntries, toolSeoMap } from "./toolsSeoData";
+
+const coreBlogPosts = [
   {
     id: "ai-future-of-web-development",
     slug: "ai-future-of-web-development",
@@ -101,4 +103,86 @@ export const blogPosts = [
       <p class="text-lg leading-relaxed mb-6">The right set of developer tools can significantly enhance efficiency and make the development process more enjoyable. Whether they are self-built utilities or industry-standard applications, these tools are indispensable in my daily coding adventures. I encourage every developer to find and leverage the tools that best fit their workflow.</p>
     `,
   },
+];
+
+function escapeHtml(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function buildToolGuidePost(entry) {
+  const safeTitle = escapeHtml(entry.title);
+  const safeSummary = escapeHtml(entry.summary);
+
+  const stepsHtml = entry.howTo
+    .map((step) => `<li class="mb-2">${escapeHtml(step)}</li>`)
+    .join("");
+
+  const faqHtml = entry.faqs
+    .map(
+      (faq) => `
+      <div class="mb-5">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1">${escapeHtml(faq.q)}</h3>
+        <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">${escapeHtml(faq.a)}</p>
+      </div>`
+    )
+    .join("");
+
+  const relatedLinksHtml = (entry.related || [])
+    .map((href) => {
+      const target = toolSeoMap[href];
+      if (!target) return "";
+      return `<li><a href="${href}" class="text-[#7c3aed] dark:text-[#a78bfa] font-medium hover:underline">${escapeHtml(target.title)}</a> — ${escapeHtml(target.summary)}</li>`;
+    })
+    .filter(Boolean)
+    .join("");
+
+  return {
+    id: entry.slug,
+    slug: entry.slug,
+    title: `How to Use ${entry.title}: Step-by-Step Guide & FAQ`,
+    description: entry.summary,
+    date: entry.date,
+    author: "Shiraj Ahmed",
+    category: entry.category,
+    tags: entry.tags,
+    content: `
+      <p class="text-lg leading-relaxed mb-6">${safeSummary}</p>
+
+      <div class="my-6 p-5 rounded-xl border border-[#7c3aed]/25 bg-[#7c3aed]/5 dark:bg-[#7c3aed]/10">
+        <p class="text-base font-medium mb-3">Ready to try it right now? Open the free, client-side tool below—no sign-up or server uploads required:</p>
+        <a href="${entry.path}" class="inline-block px-4 py-2 rounded-lg bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white font-semibold no-underline hover:opacity-95 transition-opacity">Open ${safeTitle} →</a>
+      </div>
+
+      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mt-8 mb-4">Step-by-Step: How to Use ${safeTitle}</h2>
+      <ol class="list-decimal list-inside space-y-2 text-lg leading-relaxed mb-6">
+        ${stepsHtml}
+      </ol>
+
+      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mt-8 mb-4">Why Use a Browser-Based Tool?</h2>
+      <p class="text-lg leading-relaxed mb-6">All processing in <a href="${entry.path}" class="text-[#7c3aed] dark:text-[#a78bfa] font-medium hover:underline">${safeTitle}</a> runs directly in your browser. That means zero latency from remote servers, zero login walls, and stronger privacy for code snippets, API payloads, configs, and everyday work.</p>
+
+      <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mt-8 mb-4">Frequently Asked Questions</h2>
+      ${faqHtml}
+
+      ${
+        relatedLinksHtml
+          ? `<h2 class="text-2xl font-semibold text-gray-900 dark:text-white mt-8 mb-4">Related Free Tools You Might Like</h2>
+             <ul class="list-disc list-inside space-y-2 text-base leading-relaxed mb-6">
+               ${relatedLinksHtml}
+             </ul>`
+          : ""
+      }
+
+      <p class="text-base leading-relaxed mt-8">Explore the full collection of 58+ free browser utilities on the <a href="/tools" class="text-[#7c3aed] dark:text-[#a78bfa] font-medium hover:underline">Developer Tools Hub</a>.</p>
+    `,
+  };
+}
+
+export const blogPosts = [
+  ...coreBlogPosts,
+  ...toolSeoEntries.map(buildToolGuidePost),
 ];

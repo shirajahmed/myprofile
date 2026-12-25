@@ -1,11 +1,20 @@
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 import { GoogleTagManager } from "@next/third-parties/google";
-import FloatingChatbotButton from "./components/FloatingChatbotButton";
-import GravityMouseEffect from "./components/GravityMouseEffect";
+import DeferredShellEffects from "./components/DeferredShellEffects";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+});
 
 export const metadata = {
   title: {
@@ -92,7 +101,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -117,7 +126,7 @@ export default function RootLayout({ children }) {
         />
 
         {/* Theme color */}
-        <meta name="theme-color" content="#a65fa8" />
+        <meta name="theme-color" content="#7c3aed" />
         <meta name="color-scheme" content="light dark" />
 
         {/* Additional SEO meta tags */}
@@ -208,13 +217,11 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={`${inter.className} antialiased relative`}>
-        <GravityMouseEffect />
+      <body className={`${inter.className} font-sans antialiased relative`}>
         <div className="content-wrapper">
           {children}
-
-          <FloatingChatbotButton />
         </div>
+        <DeferredShellEffects />
       </body>
     </html>
   );

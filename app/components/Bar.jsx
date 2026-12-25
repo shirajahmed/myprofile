@@ -10,15 +10,15 @@ const Bar = ({ value: { Icon, level, name } }) => {
       transition: {
         duration: 0.4,
         type: "spring",
-        damping: 10, // value of the bounce
-        stiffness: 100, //s
+        damping: 12,
+        stiffness: 100,
       },
     },
   };
   return (
-    <div className="my-2 text-black dark:text-white bg-gray-200 dark:bg-[#18191d] rounded-xl ">
+    <div className="w-full bg-gray-200/80 dark:bg-gray-900/80 rounded-xl overflow-hidden">
       <motion.div
-        className="flex items-center px-4 py-1 rounded-xl bg-[#a65fa8]/90 text-xs text-white"
+        className="flex items-center justify-between px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-xs font-medium text-white shadow-sm"
         style={{
           width: bar_width,
         }}
@@ -26,7 +26,11 @@ const Bar = ({ value: { Icon, level, name } }) => {
         initial="initial"
         animate="animate"
       >
-        <Icon className="mr-3  text-x" /> {name}
+        <span className="flex items-center gap-2 truncate">
+          <Icon className="flex-shrink-0 text-sm" />
+          <span className="truncate">{name}</span>
+        </span>
+        <span className="font-mono text-[11px] opacity-90 ml-2">{level}%</span>
       </motion.div>
     </div>
   );

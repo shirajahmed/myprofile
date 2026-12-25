@@ -1,7 +1,4 @@
-import { FunctionComponent } from "react";
-
 const ServiceCard = ({ service: { Icon, title, about } }) => {
-  //XSS attack :( on our portfolio btw, as an alternate use npm i dom purify
   function createMarkup() {
     return {
       __html: about,
@@ -9,11 +6,18 @@ const ServiceCard = ({ service: { Icon, title, about } }) => {
   }
 
   return (
-    <div className="flex items-center p-2 space-x-4 ">
-      <Icon className="w-12 h-12 text-[#a65fa8]" />
-      <div className="">
-        <h6 className="font-bold">{title}</h6>
-        <p dangerouslySetInnerHTML={createMarkup()} />
+    <div className="flex items-start p-3.5 gap-4">
+      <div className="p-2.5 rounded-xl bg-[#7c3aed]/10 text-[#7c3aed] dark:text-[#a78bfa] flex-shrink-0">
+        <Icon className="w-7 h-7" />
+      </div>
+      <div className="min-w-0">
+        <h3 className="font-semibold text-gray-900 dark:text-white text-base mb-1">
+          {title}
+        </h3>
+        <p
+          className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed"
+          dangerouslySetInnerHTML={createMarkup()}
+        />
       </div>
     </div>
   );

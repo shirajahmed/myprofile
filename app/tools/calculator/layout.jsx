@@ -9,7 +9,7 @@ export const metadata = {
     url: "https://shirajahmed.com/tools/calculator",
     images: [
       {
-        url: "https://shirajahmed.com/tools/calculator-suite-preview.jpg", // Create a specific OG image for this tool
+        url: "https://shirajahmed.com/shirajahmed.png",
         width: 1200,
         height: 630,
         alt: "Advanced Calculator Suite",
@@ -24,7 +24,7 @@ export const metadata = {
     title: "Advanced Calculator Suite - Health, Finance, Math & Utility Calculators",
     description:
       "Free online calculators: BMI, loan, tip, percentage, GPA, and more. Boost your productivity with our comprehensive suite of tools.",
-    image: "https://shirajahmed.com/tools/calculator-suite-preview.jpg", // Create a specific OG image for this tool
+    images: ["https://shirajahmed.com/shirajahmed.png"],
     creator: "@shirajahmed",
   },
   alternates: {
@@ -62,5 +62,13 @@ const jsonLdData = {
 };
 
 export default function Layout({ children }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
+      />
+      {children}
+    </>
+  );
 }

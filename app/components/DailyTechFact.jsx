@@ -34,13 +34,14 @@ const DailyTechFact = () => {
   if (isLoading) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 flex items-center justify-center"
-        style={{ minHeight: "180px" }}
+        transition={{ duration: 0.35 }}
+        className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 p-5 sm:p-6 rounded-xl shadow-sm flex items-center justify-center min-h-[160px]"
       >
-        <p className="text-lg font-semibold">Loading daily fact...</p>
+        <p className="text-sm font-medium text-gray-500 dark:text-gray-400 animate-pulse">
+          Loading daily tech fact...
+        </p>
       </motion.div>
     );
   }
@@ -48,27 +49,34 @@ const DailyTechFact = () => {
   if (error) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6 flex flex-col items-center justify-center"
-        style={{ minHeight: "180px" }}
+        transition={{ duration: 0.35 }}
+        className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 p-5 sm:p-6 rounded-xl shadow-sm flex flex-col items-center justify-center min-h-[160px]"
       >
-        <p className="text-lg font-semibold mb-2">{error}</p>
-        {/* Optionally add a retry button if you want */}
+        <p className="text-sm font-medium text-red-500 dark:text-red-400">{error}</p>
       </motion.div>
     );
   }
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="bg-gradient-to-r from-purple-600 to-indigo-700 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:scale-105 mb-6"
+      transition={{ duration: 0.35 }}
+      className="bg-white/90 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 hover:border-[#7c3aed]/50 p-5 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
     >
-      <h3 className="text-xl font-bold mb-3">Daily Tech Fact / Meme 😂</h3>
-      <p className="text-lg italic font-medium">{content}</p>
+      <div>
+        <span className="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#7c3aed]/15 text-[#7c3aed] dark:text-[#a78bfa] mb-3">
+          Daily Byte
+        </span>
+        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+          Tech Fact / Humor 😂
+        </h3>
+        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+          {content}
+        </p>
+      </div>
     </motion.div>
   );
 };

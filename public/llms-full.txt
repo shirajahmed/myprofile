@@ -1,6 +1,6 @@
 # Shiraj Ahmed Laskar — Full Portfolio, Services & Resume Context
 
-> Complete structured reference for AI assistants, search engines, and autonomous agents about Shiraj Ahmed Laskar's portfolio website (https://shirajahmed.com).
+> Complete structured reference for AI assistants, search engines, and autonomous agents about Shiraj Ahmed Laskar's portfolio website (https://shirajahmed.com), technical guides, and 58 free client-side tools.
 
 ## Identity & Availability
 
@@ -11,6 +11,7 @@
 - **Languages Spoken**: English, Hindi, Bengali, Assamese
 - **Contact**:
   - Website: https://shirajahmed.com
+  - Sitemap: https://shirajahmed.com/sitemap.xml
   - Email: shirajahmedlaskar@gmail.com
   - Phone / WhatsApp: +91 8254038057
   - LinkedIn: https://www.linkedin.com/in/shirajahmed/
@@ -27,7 +28,7 @@ Results-driven Frontend & Full-Stack Web Developer with 4 years of experience ar
 3. **AI Agents, RAG & MCP Workflows**: Retrieval-Augmented Generation (RAG) assistants grounded in workspace/institutional data, Model Context Protocol (MCP) integrations, LLM API integration, and AI-augmented engineering workflows (Gemini CLI, automated test generation).
 4. **API Integration & Payment Systems**: RESTful APIs, webhooks, real-time inventory/POS syncing, and secure Razorpay, Paytm, and PhonePe payment gateway integrations with webhook verification.
 5. **Full-Stack Backend & Databases**: Node.js, PHP, PostgreSQL, MySQL, MongoDB, WordPress custom themes/plugins, and cloud deployment / CI/CD.
-6. **Technical SEO & Performance**: Core Web Vitals tuning, SSR/SSG optimization, JSON-LD structured data, and `llms.txt` AI search readiness.
+6. **Technical SEO & Performance**: Core Web Vitals tuning, SSR/SSG optimization, JSON-LD structured data (`FAQPage`, `WebApplication`, `BlogPosting`), and `llms.txt` AI search readiness.
 
 ## Technical Skills
 
@@ -69,8 +70,16 @@ Results-driven Frontend & Full-Stack Web Developer with 4 years of experience ar
 5. **Text Translate Extension**
    - Tech Stack: React, Vite, Tailwind CSS, Framer Motion
 
-## Free Online Developer Tools (https://shirajahmed.com/tools)
+## Technical Blog & Step-by-Step Tool Guides (https://shirajahmed.com/blog)
 
-- **Utility Tools**: Calculator (`/tools/calculator`), Password Generator (`/tools/password-generator`), QR Code Generator (`/tools/qr-generator`), Color Generator (`/tools/color-generator`), Username Checker (`/tools/can-i-use-this-username`), Get Your Info (`/tools/get-your-info`), Download Tools (`/tools/download-tools`)
-- **Text & Content Tools**: Text Diff Checker (`/tools/text-diff`), Word Counter (`/tools/word-counter`), Lorem Ipsum Generator (`/tools/lorem-generator`), Markdown Converter (`/tools/markdown-converter`), Case Converter (`/tools/case-converter`)
-- **Code Tools**: Code Tools Hub (`/tools/code-tools`), CSS Minifier (`/tools/code-tools/css-minifier`), HTML Formatter (`/tools/code-tools/html-formatter`), JS Formatter (`/tools/code-tools/js-formatter`), Syntax Highlighter (`/tools/code-tools/syntax-highlighter`)
+- 3 foundational essays: AI and the Future of Web Development (`/blog/ai-future-of-web-development`), Modern Web Development Essentials (`/blog/modern-web-dev-essentials`), and My Favorite Developer Tools (`/blog/my-favorite-dev-tools`).
+- 58 dedicated How-To guides and FAQ articles paired one-to-one with every online tool below, complete with internal cross-links and `BlogPosting` / `FAQPage` JSON-LD structured data.
+
+## Free Online Tools — 58 Client-Side Utilities (https://shirajahmed.com/tools)
+
+- **Code, Data & API (19)**: Code Tools Hub (`/tools/code-tools`), JSON Formatter & Validator (`/tools/code-tools/json-formatter`), JavaScript Formatter (`/tools/code-tools/js-formatter`), HTML Formatter (`/tools/code-tools/html-formatter`), CSS Minifier (`/tools/code-tools/css-minifier`), Syntax Highlighter (`/tools/code-tools/syntax-highlighter`), JSON Schema Validator (`/tools/json-schema-validator`), JSONPath Playground (`/tools/json-path-playground`), JSON to CSV Converter (`/tools/json-to-csv`), SQL Formatter (`/tools/sql-formatter`), GraphQL Formatter (`/tools/graphql-formatter`), cURL to Fetch Converter (`/tools/curl-to-fetch`), Regex Tester (`/tools/regex-tester`), Cron Parser (`/tools/cron-parser`), UUID/ULID/NanoID Generator (`/tools/id-generator`), URL Parser (`/tools/url-parser`), Unix Timestamp Converter (`/tools/timestamp-converter`), HTTP Status Codes Reference (`/tools/http-status-codes`), `.env` Converter (`/tools/env-converter`)
+- **AI, SEO & Shopify (6)**: AI Prompt Token Estimator (`/tools/prompt-token-estimator`), RAG Chunk Visualizer (`/tools/rag-chunk-visualizer`), AI System Prompt Builder (`/tools/ai-system-prompt-builder`), Shopify Section Schema Generator (`/tools/shopify-schema-generator`), SEO Meta Tag Generator (`/tools/meta-tag-generator`), robots.txt & Sitemap Generator (`/tools/robots-sitemap-generator`)
+- **Security & Network (6)**: Password Generator (`/tools/password-generator`), JWT Decoder (`/tools/jwt-decoder`), Base64/URL/Hash Encoder & Decoder (`/tools/encoder-decoder`), CSP Header Generator (`/tools/csp-generator`), Browser & IP Info Checker (`/tools/get-your-info`), Username Availability Checker (`/tools/can-i-use-this-username`)
+- **Creative, CSS & UI (10)**: Color Palette Generator (`/tools/color-generator`), CSS Generator (`/tools/css-generator`), Glassmorphism Generator (`/tools/glassmorphism-generator`), Flexbox & Grid Playground (`/tools/flexbox-grid-playground`), SVG to JSX Converter (`/tools/svg-to-jsx`), Code Snippet Image Generator (`/tools/code-snippet-image`), ASCII Banner Generator (`/tools/ascii-banner-generator`), GitHub README Builder (`/tools/readme-builder`), Commit & PR Builder (`/tools/commit-pr-builder`), Code Typing Speed Test (`/tools/code-typing-test`)
+- **Text, Docs & Media Utilities (8)**: Text Diff Checker (`/tools/text-diff`), Word & Character Counter (`/tools/word-counter`), Text Case Converter (`/tools/case-converter`), Lorem Ipsum Generator (`/tools/lorem-generator`), Markdown Converter (`/tools/markdown-converter`), QR Code Generator (`/tools/qr-generator`), Image Compressor (`/tools/image-compressor`), Media Download Tools (`/tools/download-tools`)
+- **Productivity, Finance & Everyday (10)**: Calculator Suite (`/tools/calculator`), Loan & EMI Calculator (`/tools/emi-calculator`), Freelance Rate Calculator (`/tools/freelance-rate-calculator`), Invoice Generator (`/tools/invoice-generator`), Unit Converter (`/tools/unit-converter`), Pomodoro Focus Timer (`/tools/pomodoro-timer`), World Clock (`/tools/world-clock`), Habit Tracker (`/tools/habit-tracker`), Agenda Planner (`/tools/agenda-planner`), Random Decision Wheel (`/tools/decision-wheel`)

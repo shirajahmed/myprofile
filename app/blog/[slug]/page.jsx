@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { blogPosts } from "../../utils/blogData";
+import ContentCard from "../../components/ContentCard";
 
 // Function to generate static params for all blog posts
 export async function generateStaticParams() {
@@ -54,70 +56,73 @@ export default async function BlogPostPage({ params }) {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <article className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-none overflow-hidden">
-        {post.imageUrl && (
-          <Image
-            src={post.imageUrl}
-            alt={post.title}
-            width={900}
-            height={400}
-            className="w-full h-auto object-cover"
-            priority
-          />
-        )}
-        <div className="p-6">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-            {post.title}
-          </h1>
-          <div className="text-gray-600 dark:text-gray-300 text-sm mb-6 flex items-center space-x-4">
-            <span>
-              By <span className="font-semibold">{post.author}</span>
-            </span>
-            <span>|</span>
-            <span>
-              {new Date(post.date).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </span>
-            {post.category && (
-              <>
-                <span>|</span>
-                <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-                  {post.category}
-                </span>
-              </>
+    <ContentCard>
+      <div className="max-w-3xl mx-auto">
+        <div className="mb-6">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7c3aed] dark:text-[#a78bfa] hover:underline"
+          >
+            ← Back to all Ideas
+          </Link>
+        </div>
+
+        <article className="bg-white/60 dark:bg-gray-900/40 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 overflow-hidden">
+          {post.imageUrl && (
+            <Image
+              src={post.imageUrl}
+              alt={post.title}
+              width={900}
+              height={400}
+              className="w-full h-auto object-cover"
+              priority
+            />
+          )}
+          <div className="p-6 sm:p-8">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
+              {post.title}
+            </h1>
+            <div className="text-gray-500 dark:text-gray-400 text-sm mb-6 flex flex-wrap items-center gap-3">
+              <span>
+                By <span className="font-semibold text-gray-800 dark:text-gray-200">{post.author}</span>
+              </span>
+              <span>•</span>
+              <span>
+                {new Date(post.date).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </span>
+              {post.category && (
+                <>
+                  <span>•</span>
+                  <span className="bg-[#7c3aed]/15 text-[#7c3aed] dark:text-[#a78bfa] text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                    {post.category}
+                  </span>
+                </>
+              )}
+            </div>
+            <div
+              className="prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-200 leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+            {post.tags && post.tags.length > 0 && (
+              <div className="mt-8 pt-5 border-t border-gray-200 dark:border-gray-700/80 flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 mr-1">Tags:</span>
+                {post.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-block bg-[#7c3aed]/10 text-[#7c3aed] dark:text-[#a78bfa] border border-[#7c3aed]/20 rounded-full px-3 py-1 text-xs font-medium"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
             )}
           </div>
-          <div
-            className="prose prose-lg max-w-none text-gray-800 dark:text-gray-200 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-          {post.tags && post.tags.length > 0 && (
-            <div className="mt-8 pt-4 border-t border-gray-200">
-              <span className="font-semibold text-gray-700 dark:text-gray-300">Tags: </span>
-              {post.tags.map((tag, index) => (
-                <span
-                  key={tag}
-                  className="inline-block bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 dark:text-gray-200 mr-2 mt-2"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </article>
-      <div className="mt-8 text-center">
-        <a
-          href="/blog"
-          className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-        >
-          ← Back to all Ideas
-        </a>
+        </article>
       </div>
-    </div>
+    </ContentCard>
   );
 }

@@ -11,7 +11,7 @@ export default function AboutPage() {
   const getExperienceItemClasses = (itemType) => {
     return `p-5 rounded-xl border ${
       itemType === "current"
-        ? "bg-[#a65fa8]/10 border-[#a65fa8]/30"
+        ? "bg-[#7c3aed]/10 border-[#7c3aed]/30"
         : "bg-gray-100/50 dark:bg-gray-800/50 border-gray-200 dark:border-gray-700"
     }`;
   };
@@ -19,7 +19,7 @@ export default function AboutPage() {
   const getSpanClasses = (itemType) => {
     return `text-xs sm:text-sm px-3 py-1 rounded-full whitespace-nowrap ${
       itemType === "current"
-        ? "bg-[#a65fa8] text-white"
+        ? "bg-[#7c3aed] text-white"
         : "bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
     }`;
   };
@@ -63,15 +63,15 @@ export default function AboutPage() {
     <ContentCard>
       {/* Introduction */}
       <div className="mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#a65fa8]/10 border border-[#a65fa8]/30 text-[#a65fa8] text-sm font-medium mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7c3aed]/10 border border-[#7c3aed]/30 text-[#7c3aed] text-sm font-medium mb-3">
           <span>Available for Freelance, Consulting & Remote Roles</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6">
-          About <span className="text-[#a65fa8]">Shiraj Ahmed Laskar</span>
+          About <span className="text-[#7c3aed]">Shiraj Ahmed Laskar</span>
         </h1>
-        <div className="bg-gray-100 dark:bg-[#18191d] border border-gray-200 dark:border-[#a65fa8]/20 rounded-xl p-6">
+        <div className="bg-gray-100 dark:bg-[#131318] border border-gray-200 dark:border-[#7c3aed]/20 rounded-xl p-6">
           <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-base sm:text-lg">
-            <span className="text-[#a65fa8] font-semibold">
+            <span className="text-[#7c3aed] font-semibold">
               Senior Frontend & Full-Stack Web Developer | Shopify & AI Workflow Specialist
             </span>{" "}
             with <strong>4 years of experience</strong> architecting high-performance web
@@ -80,7 +80,7 @@ export default function AboutPage() {
             and <strong>AI-augmented engineering</strong>—building <strong>RAG</strong> assistants,{" "}
             <strong>MCP</strong> tool workflows, LLM API integrations, and fast RESTful backends.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-[#a65fa8] font-medium">
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-[#7c3aed] font-medium">
             <span>🚀 4+ Years Experience</span>
             <span>•</span>
             <span>🛍️ Shopify & E-Commerce</span>
@@ -109,7 +109,7 @@ export default function AboutPage() {
             <motion.div
               key={index}
               variants={fadeInUp}
-              className="bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-2 hover:border-[#a65fa8]/40 transition-all duration-300"
+              className="bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-2 hover:border-[#7c3aed]/40 transition-all duration-300"
             >
               <ServiceCard service={service} />
             </motion.div>
@@ -186,7 +186,7 @@ export default function AboutPage() {
       </div>
 
       {/* Lead Generation CTA Banner */}
-      <div className="p-6 rounded-2xl bg-gradient-to-br from-[#a65fa8]/15 via-purple-500/10 to-transparent border border-[#a65fa8]/30 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="p-6 rounded-2xl bg-gradient-to-br from-[#7c3aed]/15 via-indigo-500/10 to-transparent border border-[#7c3aed]/30 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
             Have a Web, Shopify, or AI/RAG Project in Mind?
@@ -200,7 +200,7 @@ export default function AboutPage() {
             href="https://wa.me/8254038057?text=Hi%20Shiraj!%20I%27d%20like%20to%20discuss%20a%20development%20project."
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 sm:flex-initial text-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white font-medium shadow-md hover:scale-105 transition-all text-sm"
+            className="flex-1 sm:flex-initial text-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white font-medium shadow-md hover:scale-105 transition-all text-sm"
           >
             WhatsApp Me
           </a>
@@ -212,7 +212,7 @@ export default function AboutPage() {
           </a>
           <Link
             href="/projects"
-            className="flex-1 sm:flex-initial text-center px-5 py-2.5 rounded-lg bg-white/70 dark:bg-gray-900/60 hover:border-[#a65fa8] text-gray-800 dark:text-white font-medium transition-all text-sm border border-gray-300 dark:border-gray-700"
+            className="flex-1 sm:flex-initial text-center px-5 py-2.5 rounded-lg bg-white/70 dark:bg-gray-900/60 hover:border-[#7c3aed] text-gray-800 dark:text-white font-medium transition-all text-sm border border-gray-300 dark:border-gray-700"
           >
             View Projects
           </Link>

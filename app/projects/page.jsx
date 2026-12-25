@@ -39,11 +39,11 @@ export default function ProjectsPage() {
       {/* Header & Summary */}
       <div className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span className="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#a65fa8]/15 text-[#a65fa8] mb-2">
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#7c3aed]/15 text-[#7c3aed] mb-2">
             Office &amp; Personal Showcase
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
-            Featured <span className="text-[#a65fa8]">Projects</span>
+            Featured <span className="text-[#7c3aed]">Projects</span>
           </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl">
             Production SaaS platforms, custom Shopify storefronts, RAG/AI systems, and personal developer tools — spanning public launches and private client/enterprise builds.
@@ -53,7 +53,7 @@ export default function ProjectsPage() {
         {/* Quick Stats */}
         <div className="flex items-center gap-3 flex-wrap">
           <div className="px-4 py-2 rounded-xl bg-gray-100/70 dark:bg-gray-800/70 border border-gray-200 dark:border-gray-700 text-center">
-            <div className="text-lg font-bold text-[#a65fa8]">{projectsData.length}</div>
+            <div className="text-lg font-bold text-[#7c3aed]">{projectsData.length}</div>
             <div className="text-xs text-gray-500 dark:text-gray-400">Total</div>
           </div>
           <div className="px-4 py-2 rounded-xl bg-gray-100/70 dark:bg-gray-800/70 border border-gray-200 dark:border-gray-700 text-center">
@@ -79,8 +79,8 @@ export default function ProjectsPage() {
                 onClick={() => setActiveScope(scope)}
                 className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${
                   activeScope === scope
-                    ? "bg-[#a65fa8] text-white shadow-sm"
-                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-[#a65fa8]/50"
+                    ? "bg-[#7c3aed] text-white shadow-sm"
+                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-[#7c3aed]/50"
                 }`}
               >
                 {scope === "Office" ? "Office / Client" : scope}
@@ -95,7 +95,7 @@ export default function ProjectsPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by project, tech (Shopify, Next.js, RAG)..."
             aria-label="Search projects"
-            className="w-full md:w-72 px-4 py-2 text-sm rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#a65fa8]"
+            className="w-full md:w-72 px-4 py-2 text-sm rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#7c3aed]"
           />
         </div>
 
@@ -117,7 +117,7 @@ export default function ProjectsPage() {
           <motion.div
             key={project.name}
             variants={fadeInUp}
-            className="bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden hover:border-[#a65fa8]/50 transition-all duration-300 hover:shadow-xl"
+            className="bg-gray-100/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden hover:border-[#7c3aed]/50 transition-all duration-300 hover:shadow-xl"
           >
             <ProjectCard project={project} />
           </motion.div>
@@ -140,7 +140,7 @@ export default function ProjectsPage() {
               setActiveScope("All");
               setSearchQuery("");
             }}
-            className="px-4 py-2 rounded-lg bg-[#a65fa8] text-white text-sm font-medium hover:opacity-90"
+            className="px-4 py-2 rounded-lg bg-[#7c3aed] text-white text-sm font-medium hover:opacity-90"
           >
             Reset Filters
           </button>
@@ -148,7 +148,7 @@ export default function ProjectsPage() {
       )}
 
       {/* Bottom Lead CTA */}
-      <div className="mt-10 p-6 rounded-2xl bg-gradient-to-br from-[#a65fa8]/15 via-purple-500/10 to-transparent border border-[#a65fa8]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="mt-10 p-6 rounded-2xl bg-gradient-to-br from-[#7c3aed]/15 via-indigo-500/10 to-transparent border border-[#7c3aed]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
             Need a Custom Web App, Shopify Store, or AI Workflow?
@@ -162,7 +162,7 @@ export default function ProjectsPage() {
             href="https://wa.me/8254038057?text=Hi%20Shiraj!%20I%20saw%20your%20projects%20and%20would%20like%20to%20discuss%20a%20build."
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 sm:flex-initial text-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#a65fa8] to-purple-600 text-white font-medium shadow-md hover:scale-105 transition-all text-sm"
+            className="flex-1 sm:flex-initial text-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#7c3aed] to-indigo-600 text-white font-medium shadow-md hover:scale-105 transition-all text-sm"
           >
             Discuss a Project
           </a>

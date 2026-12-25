@@ -1,204 +1,227 @@
+'use client';
+import { useState } from 'react';
+import ToolPageWrapper from '../../components/ToolPageWrapper';
+import {
+  TOOL_LABEL_CLASS,
+  TOOL_INPUT_CLASS,
+  TOOL_PANEL_CLASS,
+  TOOL_ERROR_CLASS,
+  TOOL_BTN_SM_SECONDARY,
+  ToolButton,
+  ToolActionBar,
+  CopyButton,
+  downloadTextFile,
+} from '../../components/ToolUI';
 
-
-"use client";
-import { useState } from "react";
-import ToolPageWrapper from "../../components/ToolPageWrapper";
+const PLATFORMS = {
+  github: { name: 'GitHub', icon: '💻', url: (u) => `https://github.com/${u}` },
+  instagram: { name: 'Instagram', icon: '📷', url: (u) => `https://instagram.com/${u}` },
+  linkedin: { name: 'LinkedIn', icon: '💼', url: (u) => `https://linkedin.com/in/${u}` },
+  facebook: { name: 'Facebook', icon: '👥', url: (u) => `https://facebook.com/${u}` },
+  youtube: { name: 'YouTube', icon: '📺', url: (u) => `https://youtube.com/@${u}` },
+  x: { name: 'X / Twitter', icon: '🐦', url: (u) => `https://x.com/${u}` },
+};
 
 export default function UsernameChecker() {
-  const [username, setUsername] = useState("");
-  const [selectedPlatforms, setSelectedPlatforms] = useState({
+  const [username, setUsername] = useState('');
+  const [selected, setSelected] = useState({
+    github: true,
     instagram: true,
     linkedin: true,
     facebook: true,
     youtube: true,
-    github: true,
-    twitter: true,
-    tiktok: true,
-    reddit: true,
+    x: true,
   });
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
-  const platforms = {
-    instagram: { name: "Instagram", icon: "📷", color: "bg-pink-500" },
-    linkedin: { name: "LinkedIn", icon: "💼", color: "bg-blue-600" },
-    facebook: { name: "Facebook", icon: "👥", color: "bg-blue-500" },
-    youtube: { name: "YouTube", icon: "📺", color: "bg-red-500" },
-    github: { name: "GitHub", icon: "💻", color: "bg-gray-700" },
-    twitter: { name: "Twitter/X", icon: "🐦", color: "bg-black" },
-    tiktok: { name: "TikTok", icon: "🎵", color: "bg-black" },
-    reddit: { name: "Reddit", icon: "🤖", color: "bg-orange-500" },
-  };
+  const clean = username.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
 
-  const handlePlatformChange = (platform) => {
-    setSelectedPlatforms((prev) => ({
-      ...prev,
-      [platform]: !prev[platform],
-    }));
-  };
-
-  const selectAll = () => {
-    const allSelected = Object.keys(platforms).reduce((acc, platform) => {
-      acc[platform] = true;
-      return acc;
-    }, {});
-    setSelectedPlatforms(allSelected);
-  };
-
-  const selectNone = () => {
-    const noneSelected = Object.keys(platforms).reduce((acc, platform) => {
-      acc[platform] = false;
-      return acc;
-    }, {});
-    setSelectedPlatforms(noneSelected);
-  };
-
-  const checkUsername = async () => {
-    if (!username.trim()) {
-      setError("Please enter a username");
+  const checkUsername = async (overrideName) => {
+    const target = (overrideName ?? clean).trim();
+    if (!target || !/^[a-z0-9._-]{1,30}$/.test(target)) {
+      setError('Enter a valid username (1–30 chars: letters, numbers, ., _, -).');
       return;
     }
-
-    const platformsToCheck = Object.keys(selectedPlatforms).filter(
-      (platform) => selectedPlatforms[platform]
-    );
-
-    if (platformsToCheck.length === 0) {
-      setError("Please select at least one platform");
+    const list = Object.keys(selected).filter((k) => selected[k]);
+    if (list.length === 0) {
+      setError('Select at least one platform to check.');
       return;
     }
 
     setLoading(true);
-    setError("");
-    setResults(null);
-
+    setError('');
     try {
-      // Simulate API call with mock data for demo
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      const mockResults = {};
-      platformsToCheck.forEach(platform => {
-        // Random availability for demo
-        const isAvailable = Math.random() > 0.5;
-        mockResults[platform] = {
-          available: isAvailable,
-          url: getProfileUrl(platform, username),
-          status: isAvailable ? "Available" : "Taken"
-        };
-      });
-      
-      setResults(mockResults);
-    } catch (error) {
-      console.error("Error checking username:", error);
-      setError("Failed to check username availability. Please try again.");
+      const res = await fetch(
+        `/api/check?username=${encodeURIComponent(target)}&platforms=${encodeURIComponent(list.join(','))}`
+      );
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || 'Request failed');
+      }
+      const data = await res.json();
+      setResults({ username: target, statuses: data });
+      if (overrideName) setUsername(overrideName);
+    } catch (err) {
+      setError(err.message || 'Failed to check username.');
     } finally {
       setLoading(false);
     }
   };
 
-  const getProfileUrl = (platform, username) => {
-    const urls = {
-      instagram: `https://instagram.com/${username}`,
-      linkedin: `https://linkedin.com/in/${username}`,
-      facebook: `https://facebook.com/${username}`,
-      youtube: `https://youtube.com/@${username}`,
-      github: `https://github.com/${username}`,
-      twitter: `https://twitter.com/${username}`,
-      tiktok: `https://tiktok.com/@${username}`,
-      reddit: `https://reddit.com/u/${username}`,
-    };
-    return urls[platform] || "#";
-  };
+  const suggestions = clean
+    ? [`${clean}_dev`, `${clean}.hq`, `the${clean}`, `${clean}app`, `${clean}01`]
+    : [];
+
+  const reportJson = results ? JSON.stringify(results, null, 2) : '';
 
   return (
-    <ToolPageWrapper title="👤 Username Availability Checker" description="Check if your username is available across platforms">
-      <div className="space-y-6">
-          {/* Username Input */}
-          <div>
-            <label className="block text-gray-700 dark:text-gray-300 font-medium mb-2">Enter Username:</label>
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, ''))}
-              placeholder="Enter username (e.g., johndoe123)"
-              className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-[#a65fa8] focus:outline-none"
-              maxLength={30}
-            />
-            <p className="text-gray-400 text-xs mt-1">Only lowercase letters, numbers, dots, underscores, and hyphens</p>
-          </div>
+    <ToolPageWrapper
+      title="👤 Username Availability Checker"
+      description="Live handle check across developer and social platforms with variation suggestions and JSON export"
+    >
+      <div className="space-y-5">
+        <div className={TOOL_PANEL_CLASS}>
+          <label className={TOOL_LABEL_CLASS}>Username</label>
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, ''))}
+            placeholder="e.g. shirajahmed"
+            className={TOOL_INPUT_CLASS}
+            maxLength={30}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') checkUsername();
+            }}
+          />
+          <p className="text-xs text-gray-400 mt-1.5">
+            Lowercase letters, numbers, dots, underscores, and hyphens (max 30 chars)
+          </p>
+        </div>
 
-          {/* Platform Selection */}
-          <div>
-            <div className="flex justify-between items-center mb-3">
-              <label className="text-gray-700 dark:text-gray-300 font-medium">Platforms:</label>
-              <div className="flex gap-2">
-                <button onClick={selectAll} className="px-3 py-1 bg-[#a65fa8] hover:bg-purple-700 rounded text-white text-xs transition-colors">All</button>
-                <button onClick={selectNone} className="px-3 py-1 bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 rounded text-gray-700 dark:text-white text-xs transition-colors">None</button>
-              </div>
+        <div className={TOOL_PANEL_CLASS}>
+          <div className="flex justify-between items-center mb-3">
+            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Platforms</label>
+            <div className="flex gap-2">
+              <ToolButton
+                size="sm"
+                onClick={() => setSelected(Object.fromEntries(Object.keys(PLATFORMS).map((k) => [k, true])))}
+              >
+                All
+              </ToolButton>
+              <ToolButton
+                size="sm"
+                variant="secondary"
+                onClick={() => setSelected(Object.fromEntries(Object.keys(PLATFORMS).map((k) => [k, false])))}
+              >
+                None
+              </ToolButton>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-              {Object.entries(platforms).map(([key, platform]) => (
-                <label key={key} className={`flex items-center p-3 rounded-lg cursor-pointer transition-all border ${
-                  selectedPlatforms[key]
-                    ? 'border-[#a65fa8] bg-purple-50 dark:bg-purple-900/20 text-[#a65fa8]'
-                    : 'border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
-                }`}>
-                  <input type="checkbox" checked={selectedPlatforms[key]} onChange={() => handlePlatformChange(key)} className="sr-only" />
-                  <span className="text-lg mr-2">{platform.icon}</span>
-                  <span className="font-medium text-sm">{platform.name}</span>
-                </label>
-              ))}
-            </div>
           </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+            {Object.entries(PLATFORMS).map(([key, p]) => (
+              <label
+                key={key}
+                className={`flex items-center p-3 rounded-xl cursor-pointer transition-all border ${
+                  selected[key]
+                    ? 'border-[#7c3aed] bg-[#7c3aed]/10 text-[#7c3aed] dark:text-[#a78bfa]'
+                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/60 text-gray-600 dark:text-gray-300'
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={selected[key]}
+                  onChange={() => setSelected((prev) => ({ ...prev, [key]: !prev[key] }))}
+                  className="sr-only"
+                />
+                <span className="text-lg mr-2">{p.icon}</span>
+                <span className="font-medium text-sm">{p.name}</span>
+              </label>
+            ))}
+          </div>
+        </div>
 
-          {error && <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-300 dark:border-red-500 rounded-lg text-red-600 dark:text-red-300 text-sm">{error}</div>}
+        {error && <div className={TOOL_ERROR_CLASS}>{error}</div>}
 
-          <button
-            onClick={checkUsername}
-            disabled={loading || !username.trim()}
-            className="w-full py-3 bg-[#a65fa8] hover:bg-purple-700 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed rounded-lg text-white font-semibold transition-colors"
+        <ToolActionBar>
+          <ToolButton onClick={() => checkUsername()} disabled={loading || !clean}>
+            {loading ? 'Checking...' : 'Check Availability'}
+          </ToolButton>
+          <CopyButton text={reportJson} label="Copy JSON" />
+          <ToolButton
+            variant="secondary"
+            onClick={() => downloadTextFile(reportJson, `username-${results.username}.json`, 'application/json')}
+            disabled={!results}
           >
-            {loading ? (
-              <span className="flex items-center justify-center gap-2">
-                <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></span>
-                Checking...
-              </span>
-            ) : "Check Username Availability"}
-          </button>
+            Export JSON
+          </ToolButton>
+          <ToolButton variant="secondary" onClick={() => { setUsername(''); setResults(null); setError(''); }} disabled={!username && !results}>
+            Clear
+          </ToolButton>
+        </ToolActionBar>
 
-          {results && (
-            <div className="space-y-2">
-              <h3 className="font-medium text-gray-700 dark:text-gray-300">Results for &quot;{username}&quot;:</h3>
-              {Object.entries(results).map(([platform, result]) => (
-                <div key={platform} className={`flex items-center justify-between p-3 rounded-lg border ${
-                  result.available ? 'bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-600' : 'bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-600'
-                }`}>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xl">{platforms[platform].icon}</span>
-                    <div>
-                      <div className="font-medium text-gray-800 dark:text-white text-sm">{platforms[platform].name}</div>
-                      <div className={`text-xs ${result.available ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>{result.status}</div>
+        {results && (
+          <div className="space-y-4">
+            <div className="space-y-2.5">
+              {Object.entries(results.statuses).map(([key, status]) => {
+                const p = PLATFORMS[key];
+                if (!p) return null;
+                const badgeClass =
+                  status === 'available'
+                    ? 'bg-emerald-500 text-white'
+                    : status === 'taken'
+                      ? 'bg-red-500 text-white'
+                      : 'bg-amber-500 text-white';
+                return (
+                  <div
+                    key={key}
+                    className={`${TOOL_PANEL_CLASS} !p-3.5 flex items-center justify-between gap-3`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-xl">{p.icon}</span>
+                      <div>
+                        <div className="font-semibold text-sm text-gray-900 dark:text-white">{p.name}</div>
+                        <div className="text-xs font-mono text-gray-500 dark:text-gray-400">@{results.username}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeClass}`}>
+                        {status}
+                      </span>
+                      <a
+                        href={p.url(results.username)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={TOOL_BTN_SM_SECONDARY}
+                      >
+                        Open ↗
+                      </a>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-medium text-white ${result.available ? 'bg-green-500' : 'bg-red-500'}`}>
-                      {result.available ? '✓ Available' : '✗ Taken'}
-                    </span>
-                    {!result.available && (
-                      <a href={result.url} target="_blank" rel="noopener noreferrer"
-                        className="px-2 py-0.5 bg-[#a65fa8] hover:bg-purple-700 rounded text-white text-xs transition-colors">
-                        View
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
-          )}
 
-          <p className="text-xs text-gray-400">📝 Results may not be 100% accurate. Always verify directly on the platform.</p>
-        </div>
+            {suggestions.length > 0 && (
+              <div className={TOOL_PANEL_CLASS}>
+                <label className={TOOL_LABEL_CLASS}>Try Handle Variations</label>
+                <div className="flex flex-wrap gap-2">
+                  {suggestions.map((alt) => (
+                    <ToolButton key={alt} size="sm" variant="secondary" onClick={() => checkUsername(alt)}>
+                      @{alt}
+                    </ToolButton>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        <p className="text-xs text-gray-400">
+          Note: Some platforms rate-limit or block automated HEAD checks, so always confirm availability directly on the platform.
+        </p>
+      </div>
     </ToolPageWrapper>
   );
 }

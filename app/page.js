@@ -67,7 +67,7 @@ export default function Home() {
             {/* Cover Image Banner */}
             <div className="w-full overflow-hidden">
               <Image
-                src="/images/coverpic.png"
+                src="/images/coverpic.webp"
                 alt="Building Fast. Building Smart. Building For Impact."
                 width={1200}
                 height={630}

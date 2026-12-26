@@ -11,7 +11,7 @@ const coreBlogPosts = [
     author: "Shiraj Ahmed",
     category: "AI",
     tags: ["AI", "Web Development", "Future Tech", "Automation"],
-    imageUrl: "/images/aimodel.jpeg", // Placeholder image, ensure this path is correct
+    imageUrl: "/images/aimodel.webp",
     content: `
       <p class="text-lg leading-relaxed mb-6">Artificial Intelligence is no longer a futuristic concept but a present-day reality rapidly transforming various industries, and web development is no exception. The integration of AI into web development workflows is creating a symbiotic relationship that promises to make the development process faster, more efficient, and more innovative.</p>
 

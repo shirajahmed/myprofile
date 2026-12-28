@@ -12,6 +12,8 @@
 - **Contact**:
   - Website: https://shirajahmed.com
   - Sitemap: https://shirajahmed.com/sitemap.xml
+  - Live MCP Server: https://shirajahmed.com/api/mcp
+  - MCP Discovery: https://shirajahmed.com/.well-known/mcp.json
   - Email: shirajahmedlaskar@gmail.com
   - Phone / WhatsApp: +91 8254038057
   - LinkedIn: https://www.linkedin.com/in/shirajahmed/

@@ -1,0 +1,31 @@
+{
+  "name": "shirajahmed-portfolio-mcp",
+  "displayName": "Shiraj Ahmed Portfolio & 58 Free Dev Tools MCP",
+  "version": "1.0.0",
+  "description": "Public read-only & stateless MCP server exposing Shiraj Ahmed Laskar's 80 curated projects, 58 free online tools directory, 61 technical guides, and 15 runnable developer, AI/RAG, SEO & finance utilities.",
+  "homepage": "https://shirajahmed.com",
+  "repository": "https://github.com/shirajahmed",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://shirajahmed.com/api/mcp"
+  },
+  "author": {
+    "name": "Shiraj Ahmed Laskar",
+    "url": "https://shirajahmed.com",
+    "email": "shirajahmedlaskar@gmail.com"
+  },
+  "authentication": {
+    "type": "none"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true
+  },
+  "categories": [
+    "developer-tools",
+    "portfolio",
+    "ai-utilities",
+    "seo",
+    "productivity"
+  ]
+}

@@ -6,6 +6,8 @@ Shiraj Ahmed Laskar is a Senior Frontend & Full-Stack Web Developer specializing
 
 - Full context for AI assistants: [llms-full.txt](https://shirajahmed.com/llms-full.txt)
 - Sitemap: [sitemap.xml](https://shirajahmed.com/sitemap.xml)
+- Live MCP Server (Streamable HTTP JSON-RPC 2.0): [api/mcp](https://shirajahmed.com/api/mcp)
+- MCP Discovery Manifest: [.well-known/mcp.json](https://shirajahmed.com/.well-known/mcp.json)
 
 ## Hire & Services
 

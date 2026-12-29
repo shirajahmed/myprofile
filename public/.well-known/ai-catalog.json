@@ -1,0 +1,22 @@
+{
+  "name": "Shiraj Ahmed Laskar — Portfolio, 58 Free Tools & MCP Server",
+  "description": "Public AI catalog for shirajahmed.com featuring 58 free client-side developer/AI/SEO/finance tools, 80 curated projects, 61 technical guides, and a live Streamable HTTP MCP server.",
+  "url": "https://shirajahmed.com",
+  "llms": "https://shirajahmed.com/llms.txt",
+  "llmsFull": "https://shirajahmed.com/llms-full.txt",
+  "sitemap": "https://shirajahmed.com/sitemap.xml",
+  "mcp": {
+    "manifest": "https://shirajahmed.com/.well-known/mcp.json",
+    "endpoint": "https://shirajahmed.com/api/mcp",
+    "transport": "streamable-http",
+    "authentication": "none",
+    "repository": "https://github.com/shirajahmed/shirajahmed-mcp"
+  },
+  "author": {
+    "name": "Shiraj Ahmed Laskar",
+    "email": "shirajahmedlaskar@gmail.com",
+    "url": "https://shirajahmed.com",
+    "github": "https://github.com/shirajahmed",
+    "linkedin": "https://www.linkedin.com/in/shirajahmed/"
+  }
+}

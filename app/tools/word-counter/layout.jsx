@@ -1,17 +1,17 @@
 export const metadata = {
-  title: "Word Counter - Online Character, Word, Sentence & Paragraph Counter",
+  title: "Word & Character Counter — Free Text Analyzer",
   description:
     "Count words, characters, sentences, and paragraphs in your text instantly. Get a reading time estimate and analyze your writing with this free online word counter tool.",
   keywords:
     "word counter, character counter, sentence counter, paragraph counter, text analyzer, reading time, online tool, writing tool, utility",
   openGraph: {
-    title: "Word Counter - Online Character, Word, Sentence & Paragraph Counter",
+    title: "Word & Character Counter — Free Text Analyzer",
     description:
       "Instantly count words, characters, sentences, and paragraphs in your text. Analyze your writing with our free online tool.",
     url: "https://shirajahmed.com/tools/word-counter",
     images: [
       {
-        url: "https://shirajahmed.com/tools/word-counter-preview.jpg", // Create a specific OG image for this tool
+        url: "https://shirajahmed.com/shirajahmed.png",
         width: 1200,
         height: 630,
         alt: "Word Counter Tool",
@@ -23,10 +23,10 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@shirajahmed",
-    title: "Word Counter - Online Character, Word, Sentence & Paragraph Counter",
+    title: "Word & Character Counter — Free Text Analyzer",
     description:
       "Count words, characters, sentences, and paragraphs quickly with our free online word counter tool. Perfect for writers and content creators.",
-    image: "https://shirajahmed.com/tools/word-counter-preview.jpg", // Create a specific OG image for this tool
+    images: ["https://shirajahmed.com/shirajahmed.png"],
     creator: "@shirajahmed",
   },
   alternates: {

@@ -1,9 +1,9 @@
 export const metadata = {
-  title: 'Advanced Calculator Suite - Health, Finance, Math & Utility Calculators',
+  title: 'Free Calculator Suite — Health, Finance & Math',
   description: 'Comprehensive collection of calculators including BMI, loan, tip, percentage, GPA, and productivity calculators. Free online tools for daily calculations.',
   keywords: 'calculator, BMI calculator, loan calculator, tip calculator, percentage calculator, GPA calculator, age calculator, compound interest, productivity tools',
   openGraph: {
-    title: "Advanced Calculator Suite - Health, Finance, Math & Utility Calculators",
+    title: "Free Calculator Suite — Health, Finance & Math",
     description:
       "Access a comprehensive collection of free online calculators for health, finance, math, and daily utilities.",
     url: "https://shirajahmed.com/tools/calculator",
@@ -21,7 +21,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@shirajahmed",
-    title: "Advanced Calculator Suite - Health, Finance, Math & Utility Calculators",
+    title: "Free Calculator Suite — Health, Finance & Math",
     description:
       "Free online calculators: BMI, loan, tip, percentage, GPA, and more. Boost your productivity with our comprehensive suite of tools.",
     images: ["https://shirajahmed.com/shirajahmed.png"],

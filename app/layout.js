@@ -18,8 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   title: {
-    default:
-      "Shiraj Ahmed Laskar - Senior Frontend, Full-Stack, Shopify & AI Developer",
+    default: "Shiraj Ahmed Laskar — Full-Stack, Shopify & AI Developer",
     template: "%s | Shiraj Ahmed Laskar",
   },
   description:
